@@ -7,6 +7,21 @@ Status (2026-11-29): Rev-A-Entwurf. Schaltplan und Layout sind elektrisch vollst
 **Vorentwurf**: Das Platzierungskonzept wurde nach dem Routing überarbeitet (siehe unten), Platzierung und
 Routing werden deshalb neu gemacht.
 
+## Platzierungsstand 29.11.2026, 22:20 (`tools/replace_rev_a2.py`)
+
+- Display (J13) liegt quer über der Platinenmitte, Modul x 24,5–68,5 / y 11,1–32,06 mm, Leiste links,
+  Ecken gerundet (Modul r 1, Glas r 2,5, Sichtbereich r 2). Bild: `docs/placement_2026-11-29.png`.
+- BOOT (SW1) und USER (SW3): flache SMD-Taster TL3342 mittig unter der linken und rechten Displayhälfte
+  (35,5 / 36,6 und 57,5 / 36,6), RESET (SW2) unten links (20,25 / 55,65). Betätigung über gedruckte Stößel im Deckel.
+- LEDs D1 (Status) und D2 (VOUT): 0603 von oben, zwischen den beiden Soft-Keys (44,5 und 48,5 / 36,6),
+  gedruckte Lichtleiter im Deckel.
+- ARM-JTAG-20 (J3) und JP1 entfernt, LA-Stecker J14 an die rechte Kante.
+- Die Bauteile aus dem Tasterbereich (Target-Versorgung, Serienwiderstände, ESD) liegen jetzt unter dem
+  Display (Modul 11 mm über der Platine).
+- **Routing entfernt**, muss neu gemacht werden (alte Version liegt in der Git-Historie). Zonen bleiben.
+- Referenzen/Werte auf dem Siebdruck ausgeblendet. Offen: Stecker-Beschriftung als Knockout-Text,
+  IDC-Wannen für die 1,27-mm-Stecker. Gerber, STEP, BOM und PDF in `exports/` sind noch vom alten Stand.
+
 ## Stand des Feedbacks vom 29.11.2026
 
 Erledigt:
@@ -20,11 +35,8 @@ Offen (noch nicht in Schaltplan/Layout umgesetzt):
   Der Blockaufbau selbst (`gen_sch2.py`) fehlt noch; `kicad/omniprobe.kicad_sch` ist noch der alte, label-basierte Plan.
 - **1,27-mm-Stecker als IDC-Wannenstecker** (kodiert, Verpolungsschutz) statt Stiftleisten: STDC14 (J2),
   Cortex-10 (J4), ESP-JTAG (J5), PROG 1,27 (J7). KiCad 7 hat dafür keine Footprints, eigene Footprints nötig.
-- **ARM-JTAG-20 (J3) und Lötbrücke JP1 entfallen**; der Logikanalysator-Stecker kommt an deren Platz (rechte Kante).
-  Damit wird IO9 (NTRST) frei, z. B. für einen 5. LA-Kanal.
-- **Taster**: BOOT und USER als 6×6-mm-THT-Taster mit langem Stößel (ragt aus dem Gehäuse), symmetrisch unter der
-  linken und rechten Displayhälfte. BOOT dient nach dem Booten als zweiter Soft-Button. RESET beliebig platzierbar,
-  muss aber von außen erreichbar sein.
+- ~~ARM-JTAG-20 und JP1 entfallen~~ (erledigt, siehe oben). IO9 (NTRST) ist damit frei, z. B. für einen 5. LA-Kanal.
+- ~~Taster~~ (erledigt, siehe oben): BOOT und USER nach Rückentscheidung als flache SMD-Taster mit gedruckten Stößeln, LEDs mit Lichtleitern.
 - **Siebdruck**: keine Referenzen und Werte. Nur Stecker beschriften, als ausgesparte Schrift (Knockout) 1,5 mm hoch,
   1,2 mm breit. Normstecker nur mit Namen (z. B. „STDC14“), frei belegte Leisten zusätzlich mit Pinout.
 - **Gehäuse**: Um die M3-Löcher sitzen Dome mit 7 mm Durchmesser, Umkreis 3,5 mm um jedes Loch frei von Bauteilen

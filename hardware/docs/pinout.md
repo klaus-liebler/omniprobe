@@ -73,7 +73,7 @@ Netze: TCK, TMS, TDI, TDO, NRST, NTRST, T_RX (zum Target-RX), T_TX (vom Target-T
 | Ref | Stecker | Pinout |
 |---|---|---|
 | J2 | **STDC14** (STM32, 2×7 1,27 mm) | 1 NC, 2 NC, 3 VREF, 4 TMS/SWDIO, 5 GND, 6 TCK/SWCLK, 7 GND, 8 TDO/SWO, 9 NC, 10 TDI, 11 GND, 12 NRST, 13 T_RX (VCP_RX), 14 T_TX (VCP_TX) |
-| J3 | **ARM JTAG 20** (2×10 2,54 mm, Wanne) | 1 VREF, 2 NC, 3 NTRST, 5 TDI, 7 TMS, 9 TCK, 11 NC (RTCK), 13 TDO, 15 NRST, 17 NC, 19 VOUT über Lötbrücke JP1 (offen), alle geraden 4–20 GND |
+| ~~J3~~ | ~~ARM JTAG 20~~ | entfallen (29.11.2026), ebenso JP1. NTRST (IO9) liegt nur noch an R21/U9 und ist für einen 5. LA-Kanal frei. |
 | J4 | **ARM Cortex Debug 10** (2×5 1,27 mm) | 1 VREF, 2 SWDIO/TMS, 3 GND, 4 SWCLK/TCK, 5 GND, 6 SWO/TDO, 7 NC (Key), 8 TDI, 9 GND, 10 NRST |
 | J5 | **ESP-Prog JTAG** (2×5 1,27 mm) | 1 VOUT, 2 TMS, 3 GND, 4 TCK, 5 GND, 6 TDO, 7 GND, 8 TDI, 9 GND, 10 NC |
 | J6 | **ESP-Prog PROG** (2×3 2,54 mm, Wanne) | 1 T_EN, 2 VOUT, 3 T_TX (ESP_TXD), 4 GND, 5 T_RX (ESP_RXD), 6 T_IO0 |
