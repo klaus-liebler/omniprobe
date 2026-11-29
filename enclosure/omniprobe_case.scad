@@ -68,7 +68,7 @@ side_openings = [
 /* [Taster und LEDs] */
 // [ref, Art]: "cap"    = flacher Taster, gedruckte Kappe (button_cap) wird von innen eingesetzt
 //             "direct" = 6x6-Taster mit langem Betaetiger, ragt selbst durch das Loch
-buttons    = [["SW1", "cap"], ["SW2", "cap"], ["SW3", "cap"]];
+buttons    = [["SW1", "direct"], ["SW2", "direct"], ["SW3", "direct"]];  // Vorgabe: keine gedruckten Kappen
 sw_h       = 2.5;   // Hoehe TL3342 inkl. Betaetiger (nur fuer "cap")
 btn_direct_hole_d = 4.2;  // Loch fuer runden 3,5-mm-Betaetiger
 btn_hole_d = 5.0;
@@ -76,8 +76,9 @@ btn_stem_d = 4.4;
 btn_flange_d = 7.0;
 btn_proud  = 1.0;   // Ueberstand Kappe ueber Deckel
 leds       = ["D1", "D2"];
-led_hole_d = 2.0;
-led_tube_od = 3.6;  // Lichtschacht gegen Uebersprechen
+led_hole_d = 2.5;
+led_tubes  = false; // Lichtschaechte (gedruckte Lichtleiter) - Vorgabe: aus, nur Loch
+led_tube_od = 3.6;
 led_tube_air = 1.0; // Abstand Schacht -> Platine
 
 /* [Beschriftung (vertieft in der Oberseite)] */
@@ -209,7 +210,7 @@ module lid() {
       // Dome fuer die Schrauben
       for (h = pcb_holes) translate([h[1], h[2], z_pcb_top]) cylinder(d = boss_d, h = z_inner - z_pcb_top + eps);
       // Lichtschaechte
-      for (l = leds) if (has(l)) translate([ctr(l)[0], ctr(l)[1], z_pcb_top + led_tube_air])
+      if (led_tubes) for (l = leds) if (has(l)) translate([ctr(l)[0], ctr(l)[1], z_pcb_top + led_tube_air])
         cylinder(d = led_tube_od, h = z_inner - z_pcb_top - led_tube_air + eps);
     }
     // Displayfenster mit Fase aussen
