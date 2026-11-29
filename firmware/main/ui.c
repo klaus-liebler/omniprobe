@@ -1,10 +1,11 @@
 /*
  * OmniProbe user interface: status screen, buttons, status LED
  *
- * Buttons
- *   A (BOOT, IO0)  short : target power on/off (preselected voltage)
- *   B (USER)       short : reset target (ARM nRESET + ESP EN pulse)
- *   B              long  : toggle preselected voltage 3V3 <-> 5V (power off only)
+ * Soft keys (two 6x6 buttons below the left / right half of the display,
+ * their current function is shown in the bottom bar):
+ *   left  (BOOT, IO0)  short : target power on/off (preselected voltage)
+ *   right (USER, IO21) short : reset target (ARM nRESET + ESP EN pulse)
+ *   right              long  : toggle preselected voltage 3V3 <-> 5V (power off only)
  *
  * SPDX-License-Identifier: Apache-2.0
  */
@@ -168,12 +169,8 @@ static void render(void)
     snprintf(a, sizeof(a), "UART %lu %u%c%s", (unsigned long)us.baud, us.data_bits,
              par[us.parity < 5 ? us.parity : 0], us.stop_bits == 2 ? "2" : "1");
     draw_row(row++, y, 20, &font_small, a, us.port_open ? COLOR_WHITE : COLOR_GRAY, COLOR_BLACK,
-             us.target_in_reset ? "RESET" : "", COLOR_RED);
-    y += 20;
-
-    snprintf(a, sizeof(a), "RX %lu", (unsigned long)us.rx_bytes);
-    snprintf(b, sizeof(b), "TX %lu", (unsigned long)us.tx_bytes);
-    draw_row(row++, y, 20, &font_small, a, COLOR_GRAY, COLOR_BLACK, b, COLOR_GRAY);
+             us.target_in_reset ? "RESET" : (us.rx_bytes || us.tx_bytes ? "data" : ""),
+             us.target_in_reset ? COLOR_RED : COLOR_GRAY);
     y += 20;
 
 #if CONFIG_OP_LA_ENABLE
@@ -195,12 +192,17 @@ static void render(void)
     }
 #endif
 
-    /* clear rest of the screen once */
-    static bool cleared;
-    if (!cleared && y < H) {
-        draw_row(row++, y, H - y > 32 ? 32 : H - y, &font_small, "", COLOR_BLACK, COLOR_BLACK, NULL, 0);
-        cleared = true;
+    /* gap between status rows and soft key bar */
+    const int bar_y = H - 20;
+    if (y < bar_y) {
+        draw_row(row++, y, bar_y - y > 32 ? 32 : bar_y - y, &font_small, "", COLOR_BLACK, COLOR_BLACK, NULL, 0);
     }
+
+    /* soft key bar: left label above BOOT key, right label above USER key */
+    const char *left = pw.mode == TARGET_POWER_OFF ? (pw.selected == TARGET_POWER_5V ? "[ 5V on ]" : "[3V3 on ]")
+                                                  : "[pwr off]";
+    const char *right = pw.mode == TARGET_POWER_OFF ? "[reset|3/5]" : "[ reset ]";
+    draw_row(row++, bar_y, 20, &font_small, left, COLOR_WHITE, COLOR_DGRAY, right, COLOR_WHITE);
     (void)W;
     (void)v2;
 }

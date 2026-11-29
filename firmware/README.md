@@ -91,12 +91,16 @@ sigrok-cli -d ols:conn=/dev/ttyACM1 --config samplerate=1m --samples 50000 -o ca
   Beim Warten auf einen Trigger können deshalb im Pre-Trigger-Teil kleine Lücken entstehen. Eine spätere Version kann
   auf LCD_CAM + DMA (bis ca. 40 MS/s) umgestellt werden.
 
-### Tasten
+### Tasten (Softkeys)
+
+Die beiden 6×6-mm-Taster unter der linken und rechten Displayhälfte sind Softkeys; ihre aktuelle Funktion steht in
+der untersten Displayzeile. Der linke ist der BOOT-Taster (IO0) und dient nach dem Start als normale Taste.
+RESET (EN) startet nur den ESP32-S3 von OmniProbe selbst neu.
 
 | Taste | kurz | lang (1,5 s) |
 |---|---|---|
-| A (BOOT, IO0) | Target-Versorgung ein/aus (vorgewählte Spannung) | – |
-| B (USER, IO21) | Target-Reset (ARM nRESET + ESP EN) | Vorwahl 3V3 ↔ 5V umschalten (nur wenn aus) |
+| links (BOOT, IO0) | Target-Versorgung ein/aus (vorgewählte Spannung) | – |
+| rechts (USER, IO21) | Target-Reset (ARM nRESET + ESP EN) | Vorwahl 3V3 ↔ 5V umschalten (nur wenn aus) |
 
 Sicherheitsregeln der Versorgung:
 - Nach dem Einschalten von OmniProbe ist die Target-Versorgung immer **aus** (optional änderbar).
