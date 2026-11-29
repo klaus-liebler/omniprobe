@@ -42,3 +42,9 @@ pcb_parts = [
   ["SW3", 28.9, 4.4, 0, [24.65, 1.4, 33.15, 7.4], "USER"],
   ["U1", 10, 47.25, 0, [-14.0, 33.8, 34.0, 75.0], "ESP32-S3-WROOM-1-N8R2"]
 ];
+// display module (from display.module): window centre/size on the board, module footprint, stack
+disp_visible = [46.505, 37.005, 32.750, 17.790];  // [cx, cy, w, h]
+disp_module = [46.500, 37.000, 44.000, 20.960];  // [cx, cy, w, h]
+disp_module_z = 11;   // module underside above board
+disp_module_pcb_t = 1.2;
+disp_module_lcd_t = 1.56;
