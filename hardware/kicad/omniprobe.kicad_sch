@@ -11522,12 +11522,12 @@
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Value" "LCD ST7789 1.47in"
+    (property "Value" "LCD 1.47in ST7789 172x320 (BL CS DC RES SDA SCL VDD GND)"
       (at 398.78 297.18 0)
       (effects
         (font
           (size 1.27 1.27))))
-    (property "Footprint" "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical"
+    (property "Footprint" "OmniProbe:LCD_1.47in_ST7789_172x320_Module_Socket"
       (at 398.78 284.48 0)
       (effects
         (font

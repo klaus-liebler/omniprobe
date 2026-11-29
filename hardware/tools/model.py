@@ -160,7 +160,7 @@ part("J12", "Connector_Generic_MountingPin:Conn_01x04_MountingPin", "Qwiic",
      {"1": "GND", "2": "+3V3", "3": "QWIIC_SDA", "4": "QWIIC_SCL", "MP": "GND"}, "ui")
 R("R26", "4k7", "QWIIC_SDA", "+3V3", "ui")
 R("R27", "4k7", "QWIIC_SCL", "+3V3", "ui")
-part("J13", "Connector_Generic:Conn_01x08", "LCD ST7789 1.47in", "Connector_PinSocket_2.54mm:PinSocket_1x08_P2.54mm_Vertical",
+part("J13", "Connector_Generic:Conn_01x08", "LCD 1.47in ST7789 172x320 (BL CS DC RES SDA SCL VDD GND)", "OmniProbe:LCD_1.47in_ST7789_172x320_Module_Socket",
      {"1": "GND", "2": "+3V3", "3": "LCD_SCK", "4": "LCD_MOSI", "5": "LCD_RST", "6": "LCD_DC", "7": "LCD_CS", "8": "LCD_BL"}, "ui")
 C("C13", "10u", "+3V3", "GND", "ui")
 

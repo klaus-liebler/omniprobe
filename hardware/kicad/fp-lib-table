@@ -1,0 +1,4 @@
+(fp_lib_table
+  (version 7)
+  (lib (name "OmniProbe")(type "KiCad")(uri "${KIPRJMOD}/OmniProbe.pretty")(options "")(descr "OmniProbe project footprints"))
+)

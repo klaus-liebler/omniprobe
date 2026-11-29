@@ -2,7 +2,34 @@
 
 ARM-CMSIS-DAP- und ESP32-Debugger mit kleinem Logikanalysator auf Basis ESP32-S3 (KiCad 7, lässt sich in KiCad 8/9 öffnen).
 
-Status: Schaltplan und Layout fertig, 4 Lagen, 92 × 60 mm, vollständig geroutet (Freerouting), DRC: 0 offene Verbindungen, 0 Abstandsfehler. Verbleibend sind nur Siebdruck-Hinweise.
+Status (2026-11-29): Rev-A-Entwurf. Schaltplan und Layout sind elektrisch vollständig und konsistent
+(4 Lagen, 92 × 60 mm, geroutet, DRC: 0 offene Verbindungen, 0 Abstandsfehler). Das Layout ist aber ein
+**Vorentwurf**: Das Platzierungskonzept wurde nach dem Routing überarbeitet (siehe unten), Platzierung und
+Routing werden deshalb neu gemacht.
+
+## Stand des Feedbacks vom 29.11.2026
+
+Erledigt:
+- Blockschaltbild, Platzierungskonzept und Begründung der Platinengröße: `docs/omniprobe-concept.html`.
+- Feedback als Regeln festgehalten (siehe Liste „Offen“), das Pinout in `docs/pinout.md` ist weiterhin gültig.
+
+Offen (noch nicht in Schaltplan/Layout umgesetzt):
+- **Schaltplan lesbar machen**: Funktionsblöcke mit Rahmen, lokale Drähte statt nur Labels (Labels nur zwischen
+  Blöcken), Power-Symbole, alles im Raster. Angefangen: Baukasten `tools/schkit.py` (Platzierung im 2,54-mm-Raster,
+  Drähte mit automatischen Junctions, Power-Symbole, eigene Verbindungsprüfung gegen `model.py`).
+  Der Blockaufbau selbst (`gen_sch2.py`) fehlt noch; `kicad/omniprobe.kicad_sch` ist noch der alte, label-basierte Plan.
+- **1,27-mm-Stecker als IDC-Wannenstecker** (kodiert, Verpolungsschutz) statt Stiftleisten: STDC14 (J2),
+  Cortex-10 (J4), ESP-JTAG (J5), PROG 1,27 (J7). KiCad 7 hat dafür keine Footprints, eigene Footprints nötig.
+- **ARM-JTAG-20 (J3) und Lötbrücke JP1 entfallen**; der Logikanalysator-Stecker kommt an deren Platz (rechte Kante).
+  Damit wird IO9 (NTRST) frei, z. B. für einen 5. LA-Kanal.
+- **Taster**: BOOT und USER als 6×6-mm-THT-Taster mit langem Stößel (ragt aus dem Gehäuse), symmetrisch unter der
+  linken und rechten Displayhälfte. BOOT dient nach dem Booten als zweiter Soft-Button. RESET beliebig platzierbar,
+  muss aber von außen erreichbar sein.
+- **Siebdruck**: keine Referenzen und Werte. Nur Stecker beschriften, als ausgesparte Schrift (Knockout) 1,5 mm hoch,
+  1,2 mm breit. Normstecker nur mit Namen (z. B. „STDC14“), frei belegte Leisten zusätzlich mit Pinout.
+- **Gehäuse**: Um die M3-Löcher sitzen Dome mit 7 mm Durchmesser, Umkreis 3,5 mm um jedes Loch frei von Bauteilen
+  halten. Nach Änderungen an Löchern, Steckern, Display oder Platinengröße `exports/omniprobe_mechanical.json`
+  aktualisieren (das Gehäuse liest daraus).
 
 ## Inhalt
 
@@ -10,6 +37,7 @@ Status: Schaltplan und Layout fertig, 4 Lagen, 92 × 60 mm, vollständig geroute
 |---|---|
 | `kicad/omniprobe.kicad_pro/.kicad_sch/.kicad_pcb` | KiCad-Projekt (Schaltplan A2, Platine 4 Lagen) |
 | `kicad/omniprobe.kicad_sym` + `sym-lib-table` | Projekt-Symbol (TPS2051C mit OUT als passive, für Parallelschaltung) |
+| `kicad/OmniProbe.pretty`, `kicad/OmniProbe.3dshapes`, `fp-lib-table` | Projekt-Footprint + STEP des Displaymoduls 1,47" ST7789 (J13), erzeugt von `tools/gen_display_fp.py` |
 | `docs/pinout.md` | **Verbindliches GPIO-Pinout und Stecker-Pinouts** |
 | `exports/` | Schaltplan-PDF, Gerber + Bohrdaten (ZIP), Bestückungsdaten (pos.csv), Stückliste (CSV), STEP, Renderbilder, `MECHANICAL.md` / `omniprobe_mechanical.json` für das Gehäuse |
 | `tools/` | Generator-Skripte: `model.py` (Bauteile + Netze), `placement.py`, `gen_sch.py`, `gen_pcb.py`, `route.py` (DSN-Export), `import_ses.py`, `finish.py` (GND-Fanout, Flächen, Stitching), `drc.py`, `check_net.py`, `build_all.sh` (komplette Pipeline) |
@@ -50,9 +78,11 @@ Qwiic, Logikanalysator-Leiste, USB-C. Pinouts: `docs/pinout.md`.
 
 ## Offene Punkte / bitte prüfen
 
-1. **Display-Modul**: Annahme 1,47" 172×320 ST7789 mit 8-pol Leiste (GND VCC SCL SDA RES DC CS BLK).
-   Die Pinreihenfolge variiert je nach Händler und muss vor der Bestellung mit dem konkreten Modul abgeglichen werden.
-   Bauteile unter dem Display sind flach (SMD); der Umriss steht auf Dwgs.User.
+1. **Display-Modul** (festgelegt 29.11.): 1,47" ST7789 172×320, Platine 20,96 × 44 mm, Leiste von vorn gesehen
+   BL CS DC RES SDA SCL VDD GND (eckiges Pad = GND = Pin 1). Footprint `OmniProbe:LCD_1.47in_ST7789_172x320_Module_Socket`
+   mit Buchsenleiste 8,5 mm, Modulunterseite 11 mm über der Platine, optionale M2-Löcher für Abstandshalter,
+   Sichtbereich auf Dwgs.User. Die Platine (`.kicad_pcb`) nutzt noch die alte Buchsenleiste; „Platine aus Schaltplan
+   aktualisieren“ tauscht den Footprint beim Neu-Platzieren.
 2. Footprint für STDC14: generische 2×7 1,27-mm-SMD-Stiftleiste (passt für Samtec FTSH-107-01-L-DV-K, ohne Kodierung).
 3. Siebdruck: einige Referenzen überlappen sich bzw. liegen auf Pads (DRC-Warnungen). Vor der Bestellung in KiCad kurz aufräumen.
 4. Antenne: Die Sperrfläche oben links (34 × 6 mm) frei halten, auch im Gehäuse kein Metall in der Nähe.

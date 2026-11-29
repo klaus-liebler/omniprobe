@@ -62,8 +62,11 @@ side_openings = [
 ];
 
 /* [Taster und LEDs] */
-buttons    = ["SW1", "SW2", "SW3"];
-sw_h       = 2.5;   // Hoehe TL3342 inkl. Betaetiger
+// [ref, Art]: "cap"    = flacher Taster, gedruckte Kappe (button_cap) wird von innen eingesetzt
+//             "direct" = 6x6-Taster mit langem Betaetiger, ragt selbst durch das Loch
+buttons    = [["SW1", "cap"], ["SW2", "cap"], ["SW3", "cap"]];
+sw_h       = 2.5;   // Hoehe TL3342 inkl. Betaetiger (nur fuer "cap")
+btn_direct_hole_d = 4.2;  // Loch fuer runden 3,5-mm-Betaetiger
 btn_hole_d = 5.0;
 btn_stem_d = 4.4;
 btn_flange_d = 7.0;
@@ -75,12 +78,14 @@ led_tube_air = 1.0; // Abstand Schacht -> Platine
 
 /* [Beschriftung (vertieft in der Oberseite)] */
 engrave = 0.4;
-labels = [ // [text, x, y, size, rot]
-  ["OmniProbe", 16.5, 40.0, 4.2, 0],
-  ["BOOT", 11.5, 10.2, 2.2, 0], ["RST", 20.2, 10.2, 2.2, 0], ["USER", 28.9, 10.2, 2.2, 0],
-  ["STDC14", 38.4, 11.0, 1.6, 0], ["CTX10", 48.0, 11.0, 1.6, 0], ["JTAG", 56.0, 11.0, 1.6, 0],
-  ["PROG", 63.5, 11.0, 1.6, 0], ["SWD", 71.0, 11.0, 1.6, 0], ["UART", 79.0, 11.0, 1.6, 0],
-  ["LA", 75.0, 30.0, 2.2, 0], ["ARM20", 79.0, 35.6, 2.0, 90]
+// [text, ref, dx, dy, size, rot]: Position relativ zur Courtyard-Mitte des Bauteils ref
+// ("" = absolut ab Platinenecke). Fehlt das Bauteil auf der Platine, entfaellt die Beschriftung.
+labels = [
+  ["OmniProbe", "", 16.5, 40.0, 4.2, 0],
+  ["BOOT", "SW1", 0, 5.8, 2.2, 0], ["RST", "SW2", 0, 5.8, 2.2, 0], ["USER", "SW3", 0, 5.8, 2.2, 0],
+  ["STDC14", "J2", 0, 6.5, 1.6, 0], ["CTX10", "J4", 0, 6.5, 1.6, 0], ["JTAG", "J5", 0, 6.5, 1.6, 0],
+  ["PROG", "J7", 0, 6.5, 1.6, 0], ["SWD", "J8", 0, 7.6, 1.6, 0], ["UART", "J9", 0, 7.6, 1.6, 0],
+  ["LA", "J14", 0, -10.0, 2.2, 0], ["ARM20", "J3", -6.9, 0, 2.0, 90]
 ];
 feet = true;          // Vertiefungen fuer Gummifuesse (8 mm) unten
 feet_d = 8.4;
@@ -101,6 +106,7 @@ outer_h = pcb_h + 2 * (gap + wall);
 BIG = 50;
 eps = 0.01;
 
+function has(ref) = len([for (p = pcb_parts) if (p[0] == ref) p]) > 0;
 function part_of(ref) = [for (p = pcb_parts) if (p[0] == ref) p][0];
 function cy(ref) = part_of(ref)[4];            // Courtyard [x0,y0,x1,y1]
 function ctr(ref) = [(cy(ref)[0] + cy(ref)[2]) / 2, (cy(ref)[1] + cy(ref)[3]) / 2];
@@ -131,7 +137,7 @@ module base() {
       translate([0, 0, -1]) cylinder(d = head_d, h = head_h + 1);
     }
     // Kerben fuer seitliche Stecker (z. B. USB-C-Umspritzung)
-    for (o = side_openings) if (o[5]) side_cut(o, z_pcb_top + o[3], z_split + 1);
+    for (o = side_openings) if (o[5] && has(o[0])) side_cut(o, z_pcb_top + o[3], z_split + 1);
     if (feet) for (f = feet_pos) translate([f[0], f[1], -1]) cylinder(d = feet_d, h = feet_depth + 1);
   }
 }
@@ -155,7 +161,7 @@ module pocket2d(p) {
 
 // Alle Aussparungen einer Kante werden zu einer zusammengefasst (keine duennen Stege)
 module edge_group2d(side) {
-  g = [for (p = pockets) if (p[1] == side) cy(p[0])];
+  g = [for (p = pockets) if (p[1] == side && has(p[0])) cy(p[0])];
   if (len(g) > 0) {
     m = pocket_margin;
     x0 = min([for (b = g) b[0]]) - m; x1 = max([for (b = g) b[2]]) + m;
@@ -168,7 +174,7 @@ module edge_group2d(side) {
 }
 
 module pockets2d() {
-  for (p = pockets) if (p[1] == "") pocket2d(p);
+  for (p = pockets) if (p[1] == "" && has(p[0])) pocket2d(p);
   for (sd = ["S", "N", "W", "E"]) edge_group2d(sd);
 }
 
@@ -186,7 +192,7 @@ module lid() {
       // Dome fuer die Schrauben
       for (h = pcb_holes) translate([h[1], h[2], z_pcb_top]) cylinder(d = boss_d, h = z_inner - z_pcb_top + eps);
       // Lichtschaechte
-      for (l = leds) translate([ctr(l)[0], ctr(l)[1], z_pcb_top + led_tube_air])
+      for (l = leds) if (has(l)) translate([ctr(l)[0], ctr(l)[1], z_pcb_top + led_tube_air])
         cylinder(d = led_tube_od, h = z_inner - z_pcb_top - led_tube_air + eps);
     }
     // Displayfenster mit Fase aussen
@@ -207,14 +213,17 @@ module lid() {
       } else cylinder(d = tap_d, h = insert_l + 3);
     }
     // seitliche Stecker
-    for (o = side_openings) side_cut(o, z_split - 1, z_pcb_top + o[4]);
+    for (o = side_openings) if (has(o[0])) side_cut(o, z_split - 1, z_pcb_top + o[4]);
     // Taster
-    for (b = buttons) translate([ctr(b)[0], ctr(b)[1], z_inner - 1]) cylinder(d = btn_hole_d, h = top_t + 2);
+    for (b = buttons) if (has(b[0])) translate([ctr(b[0])[0], ctr(b[0])[1], z_inner - 1])
+      cylinder(d = b[1] == "direct" ? btn_direct_hole_d : btn_hole_d, h = top_t + 2);
     // LEDs
-    for (l = leds) translate([ctr(l)[0], ctr(l)[1], z_pcb_top]) cylinder(d = led_hole_d, h = z_top);
+    for (l = leds) if (has(l)) translate([ctr(l)[0], ctr(l)[1], z_pcb_top]) cylinder(d = led_hole_d, h = z_top);
     // Beschriftung
-    for (t = labels) translate([t[1], t[2], z_top - engrave]) rotate(t[4]) linear_extrude(engrave + 1)
-      text(t[0], size = t[3], font = "DejaVu Sans:style=Bold", halign = "center", valign = "center");
+    for (t = labels) if (t[1] == "" || has(t[1]))
+      translate([(t[1] == "" ? 0 : ctr(t[1])[0]) + t[2], (t[1] == "" ? 0 : ctr(t[1])[1]) + t[3], z_top - engrave])
+      rotate(t[5]) linear_extrude(engrave + 1)
+      text(t[0], size = t[4], font = "DejaVu Sans:style=Bold", halign = "center", valign = "center");
   }
 }
 
@@ -234,7 +243,8 @@ module button_cap() {
   translate([0, 0, stem0]) cylinder(d = btn_stem_d, h = L - stem0);
 }
 
-module buttons_placed() for (b = buttons) translate([ctr(b)[0], ctr(b)[1], z_pcb_top + sw_h]) button_cap();
+caps = [for (b = buttons) if (b[1] == "cap" && has(b[0])) b[0]];
+module buttons_placed() for (b = caps) translate([ctr(b)[0], ctr(b)[1], z_pcb_top + sw_h]) button_cap();
 
 // ---------------------------------------------------------------- Platinen-Dummy
 part_h = [["J1",3.3],["J2",5.0],["J3",9.1],["J4",5.0],["J5",5.0],["J6",9.1],["J7",5.0],["J8",3.0],["J9",3.0],
@@ -265,7 +275,7 @@ if (part == "lid") {
 }
 if (part == "buttons") {
   if (print_orient) {
-    for (i = [0 : len(buttons) - 1]) translate([i * 10, 0, z_top + btn_proud - z_pcb_top - sw_h]) mirror([0, 0, 1]) button_cap();
+    if (len(caps) > 0) for (i = [0 : len(caps) - 1]) translate([i * 10, 0, z_top + btn_proud - z_pcb_top - sw_h]) mirror([0, 0, 1]) button_cap();
   } else buttons_placed();
 }
 if (part == "assembly") {

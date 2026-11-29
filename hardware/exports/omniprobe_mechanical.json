@@ -39,7 +39,34 @@
    68.5,
    36.0
   ],
-  "socket": "J13 PinSocket 1x08 2.54mm vertical, body 8.5mm high; module 1.47in ST7789 172x320 (outline assumed, verify)"
+  "socket": "J13: 1x08 2.54 mm female socket 8.5 mm + module male header 2.5 mm -> module underside 11.0 mm above the board",
+  "module": {
+   "part": "1.47in ST7789 172x320 IPS, footprint OmniProbe:LCD_1.47in_ST7789_172x320_Module_Socket",
+   "pcb_w": 20.96,
+   "pcb_h": 44.0,
+   "pcb_t": 1.2,
+   "lcd_stack_t": 1.56,
+   "glass": {
+    "w": 19.19,
+    "h": 34.15,
+    "from_left": 0.88,
+    "from_top": 4.92
+   },
+   "visible_area": {
+    "w": 17.79,
+    "h": 32.75,
+    "from_left": 1.58,
+    "from_top": 5.62
+   },
+   "mount_holes": {
+    "d": 2.5,
+    "from_side": 2.1,
+    "from_top": 2.0
+   },
+   "header": "8 pins 2.54 mm at the short edge opposite the holes, row 1.3 mm from that edge",
+   "underside_above_board": 11.0,
+   "note": "Frames relative to the module in portrait (holes at top). Position on the board is still set by the old draft outline; Klaus redoes the placement."
+  }
  },
  "antenna_keepout": [
   0.0,

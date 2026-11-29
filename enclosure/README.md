@@ -51,6 +51,13 @@ openscad -o collide.stl -D 'part="collide"' omniprobe_case.scad   # muss "top le
 
 `part = "assembly"` bzw. `"exploded"` zeigt den Zusammenbau mit einem einfachen Platinen-Dummy.
 
+## Stand und geplante Layoutänderungen
+
+Die STLs passen zum ersten Layoutentwurf (Stand 29.11.2026). Für das überarbeitete Layout ist das Modell schon vorbereitet:
+Bauteile, die in der JSON fehlen (z. B. J3 ARM-20), erzeugen keine Öffnung und keine Beschriftung mehr. Beschriftungen
+hängen an den Bauteilen und wandern mit. 6x6-Taster mit langem Betätiger bekommen in `buttons` die Art `"direct"`
+(nur ein 4,2-mm-Loch, keine Kappe). Neue Stecker (z. B. die LA-Leiste an der rechten Kante) werden in `pockets` eingetragen.
+
 ## Annahmen, bitte am echten Teil prüfen
 
 - **Display-Stapel**: Buchse 8,5 + Stiftleiste 2,5 + Modulplatine 1,6 + LCD 2,0 mm. Ist das Modul höher oder niedriger,
