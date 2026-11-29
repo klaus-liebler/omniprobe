@@ -1,0 +1,121 @@
+menu "OmniProbe"
+
+    menu "USB"
+        config OP_USB_VID
+            hex "USB Vendor ID"
+            default 0x303A
+            help
+                0x303A is Espressif's VID. Espressif hands out free PIDs for
+                products based on their chips; request one before distributing
+                devices. The default PID below is a placeholder for development.
+
+        config OP_USB_PID
+            hex "USB Product ID"
+            default 0x4F10
+
+        config OP_USB_MANUFACTURER
+            string "Manufacturer string"
+            default "OmniProbe"
+
+        config OP_USB_PRODUCT
+            string "Product string (must contain CMSIS-DAP)"
+            default "OmniProbe CMSIS-DAP"
+    endmenu
+
+    menu "Target UART / ESP auto-reset"
+        config OP_UART_DEFAULT_BAUD
+            int "Default baud rate"
+            default 115200
+
+        config OP_UART_RX_BUF
+            int "UART RX ring buffer (bytes)"
+            default 8192
+
+        config OP_AUTORESET_ENABLE
+            bool "Drive EN/BOOT from DTR/RTS (esp-prog / esptool compatible)"
+            default y
+
+        config OP_EN_RELEASE_DELAY_MS
+            int "EN release delay (ms)"
+            depends on OP_AUTORESET_ENABLE
+            default 10
+            range 0 200
+            help
+                Emulates the RC delay on the EN line of the classic two-transistor
+                auto-reset circuit. esptool briefly passes through the state
+                DTR=1/RTS=1 before pulling BOOT low; without this delay the target
+                would leave reset before BOOT is low and boot normally.
+    endmenu
+
+    menu "Target power"
+        config OP_PWR_RESTORE_ON_BOOT
+            bool "Restore last target power state after OmniProbe reset"
+            default n
+            help
+                If disabled, target power is always OFF after power-up and must be
+                switched on by button or by host command.
+
+        config OP_PWR_EXT_VOLTAGE_LOCKOUT_MV
+            int "Refuse to switch on if target already has this voltage (mV)"
+            default 1000
+            help
+                Prevents OmniProbe from feeding a target that is already powered
+                by its own supply. Set to 0 to disable the check.
+
+        config OP_PWR_SOFTSTART_CHECK_MS
+            int "Check eFuse fault this long after switching on (ms)"
+            default 50
+    endmenu
+
+    menu "Logic analyzer"
+        config OP_LA_ENABLE
+            bool "Enable logic analyzer (SUMP/OLS on 2nd USB serial port)"
+            default y
+
+        config OP_LA_BUFFER_KB
+            int "Sample buffer (KiB, internal RAM, 1 byte per sample)"
+            depends on OP_LA_ENABLE
+            default 96
+            range 4 160
+
+        config OP_LA_MAX_RATE_HZ
+            int "Maximum sample rate (Hz)"
+            depends on OP_LA_ENABLE
+            default 10000000
+            help
+                Software sampling loop on core 0. 10 MHz leaves enough margin
+                at 240 MHz CPU clock.
+    endmenu
+
+    menu "Display"
+        config OP_DISPLAY_ENABLE
+            bool "Enable IPS status display (ST7789)"
+            default y
+
+        choice OP_DISPLAY_PANEL
+            prompt "Panel"
+            depends on OP_DISPLAY_ENABLE
+            default OP_DISPLAY_172x320
+            config OP_DISPLAY_172x320
+                bool "1.47\" 172x320 (landscape 320x172)"
+            config OP_DISPLAY_240x280
+                bool "1.69\" 240x280 (landscape 280x240)"
+            config OP_DISPLAY_240x240
+                bool "1.3\"/1.54\" 240x240"
+            config OP_DISPLAY_135x240
+                bool "1.14\" 135x240 (landscape 240x135)"
+        endchoice
+
+        config OP_DISPLAY_ROTATE_180
+            bool "Rotate by 180 degrees"
+            depends on OP_DISPLAY_ENABLE
+            default n
+
+        config OP_DISPLAY_SPI_MHZ
+            int "SPI clock (MHz)"
+            depends on OP_DISPLAY_ENABLE
+            default 40
+            range 1 80
+    endmenu
+
+endmenu

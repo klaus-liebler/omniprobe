@@ -1,0 +1,7 @@
+(version 1)
+(rule "module_thermal_vias"
+  (condition "A.Parent == 'U1' && A.Pad_Number == '41'")
+  (constraint min_resolved_spokes 0))
+(rule "thermal_spokes"
+  (condition "A.Type == 'Pad'")
+  (constraint min_resolved_spokes 1))
