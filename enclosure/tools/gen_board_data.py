@@ -33,5 +33,31 @@ out.append("pcb_parts = [\n%s\n];" % ",\n".join(
     '  ["%s", %g, %g, %g, %s, "%s"]' % (p["ref"], p["x"], fy(p["y"]), p["rot"], box(p["courtyard"]),
                                       p.get("desc", "").replace('"', "'"))
     for p in d["parts"]))
+# ---- display module: visible window on the board (derived from module data + outline + J13)
+m = d["display"].get("module")
+if m:
+    import math
+    x0, y0, x1, y1 = box(d["display"]["outline"])
+    C = ((x0 + x1) / 2, (y0 + y1) / 2)
+    j13 = [p for p in d["parts"] if p["ref"] == "J13"][0]
+    jb = box(j13["courtyard"])
+    J = ((jb[0] + jb[2]) / 2, (jb[1] + jb[3]) / 2)
+    # header edge = outline edge nearest to J13; "up" (towards mounting holes) points away from it
+    dists = {(1, 0): abs(J[0] - x0), (-1, 0): abs(J[0] - x1), (0, 1): abs(J[1] - y0), (0, -1): abs(J[1] - y1)}
+    up = min(dists, key=dists.get)
+    left = (-up[1], up[0])
+    va = m["visible_area"]
+    cu = va["from_left"] + va["w"] / 2
+    cv = va["from_top"] + va["h"] / 2
+    a = m["pcb_h"] / 2 - cv      # along up
+    b = m["pcb_w"] / 2 - cu      # along left
+    wc = (C[0] + up[0] * a + left[0] * b, C[1] + up[1] * a + left[1] * b)
+    size = (va["h"], va["w"]) if up[0] != 0 else (va["w"], va["h"])
+    msize = (m["pcb_h"], m["pcb_w"]) if up[0] != 0 else (m["pcb_w"], m["pcb_h"])
+    out.append("// display module (from display.module): window centre/size on the board, module footprint, stack")
+    out.append("disp_visible = [%.3f, %.3f, %.3f, %.3f];  // [cx, cy, w, h]" % (wc[0], wc[1], size[0], size[1]))
+    out.append("disp_module = [%.3f, %.3f, %.3f, %.3f];  // [cx, cy, w, h]" % (C[0], C[1], msize[0], msize[1]))
+    out.append("disp_module_z = %g;   // module underside above board\ndisp_module_pcb_t = %g;\ndisp_module_lcd_t = %g;" % (
+        m["underside_above_board"], m["pcb_t"], m["lcd_stack_t"]))
 open(dst, "w", encoding="utf-8").write("\n".join(out) + "\n")
 print("wrote", dst, "-", len(d["parts"]), "parts,", len(d["holes"]), "holes")

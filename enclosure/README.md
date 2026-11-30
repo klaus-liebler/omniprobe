@@ -1,7 +1,7 @@
 # OmniProbe Rev A – Gehäuse (3D-Druck)
 
 Parametrisches OpenSCAD-Gehäuse für die OmniProbe-Platine (92 × 60 × 1,6 mm, 4 × M3).
-Außenmaß **96,8 × 64,8 × 23,7 mm**.
+Außenmaß **96,8 × 64,8 × 22,9 mm**.
 
 ![Explosionsansicht](preview/exploded.png)
 
@@ -60,8 +60,8 @@ hängen an den Bauteilen und wandern mit. 6x6-Taster mit langem Betätiger bekom
 
 ## Annahmen, bitte am echten Teil prüfen
 
-- **Display-Stapel**: Buchse 8,5 + Stiftleiste 2,5 + Modulplatine 1,6 + LCD 2,0 mm. Ist das Modul höher oder niedriger,
-  `disp_*` anpassen; das ändert die Gehäusehöhe automatisch. Das sichtbare Fenster ist mittig im angenommenen
-  Modulumriss (`disp_window_offset` zum Verschieben).
+- **Display**: Modulmaße, Stapelhöhe (Unterseite 11,0 mm über der Platine, Modulplatine 1,2 mm, LCD 1,56 mm) und die
+  sichtbare Fläche 17,79 × 32,75 mm kommen aus `display.module` der Mechanik-JSON. Das Fenster ist die sichtbare Fläche
+  plus 0,3 mm je Seite; die Ausrichtung (Stiftleiste zeigt zu J13) wird automatisch bestimmt. Feinkorrektur: `disp_window_offset`.
 - Bauteilhöhen im Dummy: Wannen 9,1 mm, 2,54-Leisten 8,5 mm, 1,27-SMD-Leisten 5 mm, TL3342 2,5 mm.
 - Die Aussparungen an Ober- und Unterkante gehen bis durch die Wand, damit man die Kabelstecker greifen kann. Nur J3 (ARM-20) und J14 (LA) werden durch ein Fenster im Deckel gesteckt; ihre Stecker sitzen ca. 6 mm unter der Deckeloberfläche.

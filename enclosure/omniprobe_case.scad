@@ -27,14 +27,17 @@ floor_t   = 2.0;    // Bodenstaerke Unterschale
 standoff_h = 3.5;   // Luft unter der Platine (THT-Pins ragen ca. 1.5 mm heraus)
 top_t     = 1.6;    // Deckelstaerke
 
-/* [Display-Stapel ueber der Platinenoberseite] */
+/* [Display] */
+// Stammen Modulmasse und sichtbare Flaeche aus board_data.scad (display.module in der JSON),
+// gelten diese; die folgenden Werte sind nur der Ersatz, falls dort nichts steht.
 disp_socket_h  = 8.5;  // Buchsenleiste J13
 disp_header_h  = 2.5;  // Kunststoff der Stiftleiste am Modul
 disp_pcb_t     = 1.6;  // Modulplatine
 disp_glass_t   = 2.0;  // LCD + Rahmen
+disp_window    = [34.0, 19.0];
 disp_air       = 0.4;  // Luft Glas -> Deckelunterseite (haelt das Modul in der Buchse)
-disp_window    = [34.0, 19.0];  // sichtbares Fenster (aktive Flaeche 1.47" ca. 32.4 x 17.4)
-disp_window_offset = [0, 0];    // Fenster-Versatz zur Mitte des Display-Umrisses
+disp_window_margin = 0.3;       // Fenster je Seite groesser als die sichtbare Flaeche
+disp_window_offset = [0, 0];    // Feinkorrektur des Fensters
 disp_window_chamfer = 1.0;
 
 /* [Schrauben] */
@@ -95,7 +98,12 @@ feet_pos = [[14, 12], [78, 12], [14, 48], [78, 48]];
 $fn = 48;
 
 // ---------------------------------------------------------------- abgeleitet
-inner_clear = disp_socket_h + disp_header_h + disp_pcb_t + disp_glass_t + disp_air;
+has_mod = !is_undef(disp_visible);
+D_z    = has_mod ? disp_module_z : disp_socket_h + disp_header_h;   // Modul-Unterseite ueber Platine
+D_pcb  = has_mod ? disp_module_pcb_t : disp_pcb_t;
+D_lcd  = has_mod ? disp_module_lcd_t : disp_glass_t;
+W_size = has_mod ? [disp_visible[2] + 2 * disp_window_margin, disp_visible[3] + 2 * disp_window_margin] : disp_window;
+inner_clear = D_z + D_pcb + D_lcd + disp_air;
 z_pcb_bot = floor_t + standoff_h;
 z_pcb_top = z_pcb_bot + pcb_t;
 z_split   = z_pcb_top;                    // Trennebene = Platinenoberseite
@@ -178,8 +186,9 @@ module pockets2d() {
   for (sd = ["S", "N", "W", "E"]) edge_group2d(sd);
 }
 
-function disp_center() = [(display_outline[0] + display_outline[2]) / 2 + disp_window_offset[0],
-                          (display_outline[1] + display_outline[3]) / 2 + disp_window_offset[1]];
+function disp_center() = has_mod ? [disp_visible[0] + disp_window_offset[0], disp_visible[1] + disp_window_offset[1]]
+                        : [(display_outline[0] + display_outline[2]) / 2 + disp_window_offset[0],
+                           (display_outline[1] + display_outline[3]) / 2 + disp_window_offset[1]];
 
 module lid() {
   difference() {
@@ -198,11 +207,11 @@ module lid() {
     // Displayfenster mit Fase aussen
     dc = disp_center();
     translate([dc[0], dc[1], 0]) {
-      translate([-disp_window[0] / 2, -disp_window[1] / 2, z_inner - 1]) cube([disp_window[0], disp_window[1], top_t + 2]);
+      translate([-W_size[0] / 2, -W_size[1] / 2, z_inner - 1]) cube([W_size[0], W_size[1], top_t + 2]);
       hull() {
-        translate([-disp_window[0] / 2, -disp_window[1] / 2, z_top - disp_window_chamfer]) cube([disp_window[0], disp_window[1], eps]);
-        translate([-disp_window[0] / 2 - disp_window_chamfer - 1, -disp_window[1] / 2 - disp_window_chamfer - 1, z_top + 1])
-          cube([disp_window[0] + 2 * disp_window_chamfer + 2, disp_window[1] + 2 * disp_window_chamfer + 2, eps]);
+        translate([-W_size[0] / 2, -W_size[1] / 2, z_top - disp_window_chamfer]) cube([W_size[0], W_size[1], eps]);
+        translate([-W_size[0] / 2 - disp_window_chamfer - 1, -W_size[1] / 2 - disp_window_chamfer - 1, z_top + 1])
+          cube([W_size[0] + 2 * disp_window_chamfer + 2, W_size[1] + 2 * disp_window_chamfer + 2, eps]);
       }
     }
     // Schraubloecher / Einsaetze
@@ -263,9 +272,12 @@ module pcb_dummy() {
     color(p[0][0] == "J" ? "dimgray" : "silver") zslab(z_pcb_top + ce, z_pcb_top + ph(p[0])) rect2d(b, p[0] == "U1" || p[0] == "J1" || p[0] == "J12" ? 0 : -0.5);
   }
   // Displaymodul
-  zd = z_pcb_top + disp_socket_h + disp_header_h;
-  color("royalblue") zslab(zd, zd + disp_pcb_t) rect2d(display_outline);
-  color("black") translate([disp_center()[0] - 19, disp_center()[1] - 11, zd + disp_pcb_t]) cube([38, 22, disp_glass_t]);
+  zd = z_pcb_top + D_z;
+  mo = has_mod ? [disp_module[0] - disp_module[2] / 2, disp_module[1] - disp_module[3] / 2,
+                  disp_module[0] + disp_module[2] / 2, disp_module[1] + disp_module[3] / 2] : display_outline;
+  color("royalblue") zslab(zd, zd + D_pcb) rect2d(mo);
+  color("black") translate([disp_center()[0] - W_size[0] / 2 - 0.7, disp_center()[1] - W_size[1] / 2 - 0.7, zd + D_pcb])
+    cube([W_size[0] + 1.4, W_size[1] + 1.4, D_lcd]);
 }
 
 // ---------------------------------------------------------------- Ausgabe
