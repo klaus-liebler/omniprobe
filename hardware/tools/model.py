@@ -101,9 +101,9 @@ R("R12", "10k", "+3V3", "CHIP_EN", "mcu")
 C("C12", "1u", "CHIP_EN", "GND", "mcu")
 part("SW2", "Switch:SW_Push", "RESET", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "CHIP_EN", "2": "GND"}, "mcu")
 R("R13", "10k", "+3V3", "BTN_BOOT", "mcu")
-part("SW1", "Switch:SW_Push", "BOOT", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BTN_BOOT", "2": "GND"}, "mcu")
+part("SW1", "Switch:SW_Push", "BOOT / Soft-Key L", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BTN_BOOT", "2": "GND"}, "mcu")
 R("R14", "10k", "+3V3", "BTN_USER", "mcu")
-part("SW3", "Switch:SW_Push", "USER", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BTN_USER", "2": "GND"}, "mcu")
+part("SW3", "Switch:SW_Push", "USER / Soft-Key R", "Button_Switch_SMD:SW_SPST_TL3342", {"1": "BTN_USER", "2": "GND"}, "mcu")
 R("R15", "1k", "LED_STATUS", "LED_ST_A", "mcu")
 LED("D1", "green STATUS", "GND", "LED_ST_A", "mcu")
 part("TP1", "Connector:TestPoint", "TXD0", "TestPoint:TestPoint_Pad_D1.0mm", {"1": "TXD0"}, "mcu")
@@ -125,12 +125,6 @@ part("J2", "Connector_Generic:Conn_02x07_Odd_Even", "STDC14 (STM32)",
      "Connector_PinHeader_1.27mm:PinHeader_2x07_P1.27mm_Vertical_SMD",
      {"1": None, "2": None, "3": "VREF", "4": "TMS", "5": "GND", "6": "TCK", "7": "GND", "8": "TDO",
       "9": None, "10": "TDI", "11": "GND", "12": "NRST", "13": "T_RX", "14": "T_TX"}, "conn")
-j3 = {str(i): "GND" for i in range(4, 21, 2)}
-j3.update({"1": "VREF", "2": None, "3": "NTRST", "5": "TDI", "7": "TMS", "9": "TCK", "11": None,
-           "13": "TDO", "15": "NRST", "17": None, "19": "J3_PIN19"})
-part("J3", "Connector_Generic:Conn_02x10_Odd_Even", "ARM JTAG 20", "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical", j3, "conn")
-part("JP1", "Jumper:SolderJumper_2_Open", "VOUT->J3.19", "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm",
-     {"1": "VOUT", "2": "J3_PIN19"}, "conn")
 part("J4", "Connector_Generic:Conn_02x05_Odd_Even", "Cortex Debug 10",
      "Connector_PinHeader_1.27mm:PinHeader_2x05_P1.27mm_Vertical_SMD",
      {"1": "VREF", "2": "TMS", "3": "GND", "4": "TCK", "5": "GND", "6": "TDO", "7": None, "8": "TDI",

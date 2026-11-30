@@ -6,4 +6,4 @@ unchanged from [ARM-software/CMSIS-DAP](https://github.com/ARM-software/CMSIS-DA
 with one change in `DAP.h`: an Xtensa implementation of `PIN_DELAY_SLOW()`.
 
 `port/` contains the ESP32-S3 specific `DAP_config.h` (pin access via dedicated GPIO)
-and `dap_port.c`; `include/cmsis_compiler.h` is a minimal stand-in for the CMSIS core header.
+and `dap_port.c`; `compat/cmsis_compiler.h` is a minimal stand-in for the CMSIS core header.

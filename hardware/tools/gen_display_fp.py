@@ -34,6 +34,8 @@ LCM = (19.39, 36.28, (W - 19.39) / 2, 4.62)
 GLASS = (19.19, 34.15, 0.88, 4.92)
 VA = (17.79, 32.75, 1.58, 5.62)
 AA = (17.39, 32.35, 1.78, 5.82)
+# corner radii (read from drawing/photo, approximate)
+R_PCB, R_LCM, R_GLASS, R_VA, R_AA = 1.0, 2.6, 2.5, 2.0, 1.8
 
 # footprint frame: origin = pad 1 (GND, right-most pin), x right, y down
 X0 = -(W / 2 + 3.5 * PITCH)   # module left edge
@@ -64,6 +66,21 @@ def rect(x0, y0, x1, y1, layer, w=0.1):
         f(x0), f(y0), f(x1), f(y1), f(w), layer)
 
 
+def rrect(x0, y0, x1, y1, r, layer, w=0.1):
+    """rounded rectangle as 4 lines + 4 arcs (KiCad 7 fp_arc start/mid/end)"""
+    import math
+    out = [line(x0 + r, y0, x1 - r, y0, layer, w), line(x1, y0 + r, x1, y1 - r, layer, w),
+           line(x1 - r, y1, x0 + r, y1, layer, w), line(x0, y1 - r, x0, y0 + r, layer, w)]
+    k = r * (1 - math.sqrt(0.5))
+    for (sx, sy, mx, my, ex, ey) in ((x0, y0 + r, x0 + k, y0 + k, x0 + r, y0),
+                                     (x1 - r, y0, x1 - k, y0 + k, x1, y0 + r),
+                                     (x1, y1 - r, x1 - k, y1 - k, x1 - r, y1),
+                                     (x0 + r, y1, x0 + k, y1 - k, x0, y1 - r)):
+        out.append('  (fp_arc (start %s %s) (mid %s %s) (end %s %s) (stroke (width %s) (type solid)) (layer "%s"))'
+                   % (f(sx), f(sy), f(mx), f(my), f(ex), f(ey), f(w), layer))
+    return "\n".join(out)
+
+
 def text(kind, val, x, y, layer, size=1.0, hide=False):
     return ('  (fp_text %s "%s" (at %s %s) (layer "%s")%s\n    (effects (font (size %s %s) (thickness %s))))'
             % (kind, val, f(x), f(y), layer, " hide" if hide else "", f(size), f(size), f(size * 0.15)))
@@ -81,16 +98,16 @@ def footprint():
     L.append(text("value", NAME, cx, Y0 + 12, "F.Fab", 0.8))
     L.append(text("user", "${REFERENCE}", cx, -2.6, "F.Fab", 0.8))
     # fab: module outline with chamfered pin-1 marker, glass, active area
-    L.append(rect(X0, Y0, X1, Y1, "F.Fab"))
-    L.append(rect(*rect_of(GLASS), "F.Fab"))
-    L.append(rect(*rect_of(AA), "F.Fab", 0.05))
+    L.append(rrect(X0, Y0, X1, Y1, R_PCB, "F.Fab"))
+    L.append(rrect(*rect_of(GLASS), R_GLASS, "F.Fab"))
+    L.append(rrect(*rect_of(AA), R_AA, "F.Fab", 0.05))
     L.append(line(1.27, -1.27, 1.27, 1.27, "F.Fab"))
     # socket body on fab
     L.append(rect(-7 * PITCH - 1.27, -1.27, 1.27, 1.27, "F.Fab"))
     # user drawing: visible area for the enclosure window + height note
-    L.append(rect(*rect_of(VA), "Dwgs.User", 0.12))
+    L.append(rrect(*rect_of(VA), R_VA, "Dwgs.User", 0.12))
     L.append(text("user", "Sichtbereich %.2f x %.2f" % VA[:2], cx, (rect_of(VA)[1] + rect_of(VA)[3]) / 2, "Dwgs.User", 1.0))
-    L.append(rect(X0, Y0, X1, Y1, "Dwgs.User", 0.12))
+    L.append(rrect(X0, Y0, X1, Y1, R_PCB, "Dwgs.User", 0.12))
     L.append(text("user", "Modulunterseite 11 mm ueber Platine", cx, Y0 + 14.5, "Dwgs.User", 0.8))
     L.append(text("user", "Bauteile darunter max. 9 mm hoch", cx, Y0 + 16, "Dwgs.User", 0.8))
     # courtyard: socket only (the module sits 11 mm higher; parts below it are allowed)
@@ -115,9 +132,12 @@ def footprint():
 def model(path):
     import cadquery as cq
 
-    def box(x0, y0, x1, y1, z0, z1):
-        # footprint frame (y down) -> 3D frame (y up)
-        return cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False).translate((x0, -y1, z0))
+    def box(x0, y0, x1, y1, z0, z1, r=0.0):
+        # footprint frame (y down) -> 3D frame (y up); r = vertical edge fillet
+        b = cq.Workplane("XY").box(x1 - x0, y1 - y0, z1 - z0, centered=False)
+        if r > 0:
+            b = b.edges("|Z").fillet(r)
+        return b.translate((x0, -y1, z0))
 
     assy = cq.Assembly(name=NAME)
     sock_x0, sock_x1 = -7 * PITCH - 1.27, 1.27
@@ -128,15 +148,16 @@ def model(path):
         p = box(x - 0.32, y - 0.32, x + 0.32, y + 0.32, -3.0, Z_MOD + T_PCB + 1.5)
         pins = p if pins is None else pins.union(p)
     assy.add(pins, name="pins", color=cq.Color(0.85, 0.7, 0.3))
-    pcb = box(X0, Y0, X1, Y1, Z_MOD, Z_MOD + T_PCB)
+    pcb = box(X0, Y0, X1, Y1, Z_MOD, Z_MOD + T_PCB, R_PCB)
     for x, y in holes:
         pcb = pcb.cut(cq.Workplane("XY").circle(HOLE_D_MODULE / 2).extrude(T_PCB + 1).translate((x, -y, Z_MOD - 0.5)))
     for n, x, y in pads:
         pcb = pcb.cut(cq.Workplane("XY").circle(0.5).extrude(T_PCB + 1).translate((x, -y, Z_MOD - 0.5)))
     assy.add(pcb, name="module_pcb", color=cq.Color(0.1, 0.25, 0.65))
     zt = Z_MOD + T_PCB
-    assy.add(box(*rect_of(LCM), zt, zt + T_LCM - 0.2), name="lcm", color=cq.Color(0.85, 0.85, 0.85))
-    assy.add(box(*rect_of(GLASS), zt + T_LCM - 0.2, zt + T_LCM), name="glass", color=cq.Color(0.05, 0.05, 0.08))
+    assy.add(box(*rect_of(LCM), zt, zt + T_LCM - 0.2, R_LCM), name="lcm", color=cq.Color(0.85, 0.85, 0.85))
+    assy.add(box(*rect_of(GLASS), zt + T_LCM - 0.2, zt + T_LCM - 0.02, R_GLASS), name="glass", color=cq.Color(0.15, 0.15, 0.18))
+    assy.add(box(*rect_of(VA), zt + T_LCM - 0.02, zt + T_LCM, R_VA), name="visible_area", color=cq.Color(0.02, 0.02, 0.05))
     # FPC fold below the glass and back-side components (approximate)
     gx0, gy0, gx1, gy1 = rect_of(GLASS)
     assy.add(box(gx0 + 3, gy1, gx1 - 3, gy1 + 1.2, zt, zt + 0.3), name="fpc", color=cq.Color(0.8, 0.55, 0.1))
