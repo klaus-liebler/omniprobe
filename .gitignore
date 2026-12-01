@@ -11,6 +11,8 @@ fp-info-cache
 __pycache__/
 *.pyc
 .venv/
+.venv-tools/
+.easyeda_cache/
 
 # ESP-IDF / firmware build output
 build/
@@ -32,3 +34,15 @@ Thumbs.db
 # Secrets
 .env
 .env.*
+
+# Datenblaetter (lokal, nicht versioniert)
+hardware/datasheets/*.pdf
+
+# KiCad: lokale Historie (eigenes Git-Repo)
+.history/
+
+# Werkzeuge von aussen (Freerouting: FREEROUTING_JAR, siehe hardware/README.md)
+hardware/tools/bin/
+
+# Kopie von hardware/datasheets/lcd_P183B001-V4-CTP.pdf
+/1.83-inch-LCD-P183B001-V4-CTP.pdf
