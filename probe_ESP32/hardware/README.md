@@ -59,7 +59,7 @@ Schaltplan verknüpft („Platine aus Schaltplan aktualisieren“ funktioniert).
 kann die Skripte ignorieren.
 
 ```
-cd omniprobe-hw
+cd probe_ESP32/hardware
 python3 tools/gen_sch.py kicad && kicad-cli sch export netlist -o build/check.net kicad/omniprobe.kicad_sch
 python3 tools/check_net.py build/check.net build/netlist.json     # Schaltplan == Modell?
 FREEROUTING_JAR=/pfad/freerouting-1.9.0.jar tools/build_all.sh    # alles inkl. Autorouting + DRC

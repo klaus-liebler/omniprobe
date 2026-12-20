@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1090 814" width="1090" height="814" font-family="Arial, sans-serif" fill="#111"><rect width="100%" height="100%" fill="#fff"/>
+<text x="545.0" y="30.0" font-size="18" text-anchor="middle" font-weight="bold">Platzierungskonzept CH347F, 55 x 38 mm, Draufsicht, alle Teile oben</text>
+<rect x="50" y="50" width="990" height="684" rx="20" fill="#f7fbf7" stroke="#111" stroke-width="3"/>
+<circle cx="113" cy="671" r="63" fill="none" stroke="#999" stroke-dasharray="4"/><circle cx="113" cy="671" r="19.8" fill="#fff" stroke="#111"/>
+<circle cx="977" cy="671" r="63" fill="none" stroke="#999" stroke-dasharray="4"/><circle cx="977" cy="671" r="19.8" fill="#fff" stroke="#111"/>
+<rect x="60.8" y="57.2" width="613.8" height="178.2" fill="#cfe2ff" stroke="#333" />
+<text x="367.7" y="144.3" font-size="15" text-anchor="middle" font-weight="bold">Interfaces 20</text>
+<text x="367.7" y="161.3" font-size="13.5" text-anchor="middle" >2x10 2,54 Wanne</text>
+<rect x="683.6" y="68.0" width="57.6" height="144.0" fill="#f6d0de" stroke="#333" />
+<text x="712.4" y="145.0" font-size="15" text-anchor="middle" font-weight="bold">LEDs</text>
+<rect x="750.2" y="57.2" width="275.4" height="167.4" fill="#ffe0b8" stroke="#333" />
+<text x="887.9" y="138.9" font-size="15" text-anchor="middle" font-weight="bold">ESP32 PROG</text>
+<text x="887.9" y="155.9" font-size="13.5" text-anchor="middle" >2x3 2,54 Wanne</text>
+<rect x="50.0" y="244.4" width="169.2" height="190.8" fill="#d9d9d9" stroke="#333" />
+<text x="134.6" y="344.8" font-size="15" text-anchor="middle" font-weight="bold">USB-C</text>
+<rect x="921.2" y="240.8" width="118.8" height="140.4" fill="#d5f0d0" stroke="#333" />
+<text x="980.6" y="316.0" font-size="15" text-anchor="middle" font-weight="bold">Qwiic</text>
+<rect x="941.0" y="390.2" width="99.0" height="97.2" fill="#cfe2ff" stroke="#333" />
+<text x="990.5" y="436.8" font-size="15" text-anchor="middle" font-weight="bold">RPi</text>
+<text x="990.5" y="453.8" font-size="13.5" text-anchor="middle" >SWD</text>
+<rect x="941.0" y="496.4" width="99.0" height="97.2" fill="#cfe2ff" stroke="#333" />
+<text x="990.5" y="543.0" font-size="15" text-anchor="middle" font-weight="bold">RPi</text>
+<text x="990.5" y="560.0" font-size="13.5" text-anchor="middle" >UART</text>
+<rect x="177.8" y="600.8" width="282.6" height="126.0" fill="#cfe2ff" stroke="#333" />
+<text x="319.1" y="661.8" font-size="15" text-anchor="middle" font-weight="bold">STDC14</text>
+<text x="319.1" y="678.8" font-size="13.5" text-anchor="middle" >2x7 1,27 Wanne</text>
+<rect x="467.6" y="600.8" width="237.6" height="126.0" fill="#cfe2ff" stroke="#333" />
+<text x="586.4" y="661.8" font-size="15" text-anchor="middle" font-weight="bold">Debug 10</text>
+<text x="586.4" y="678.8" font-size="13.5" text-anchor="middle" >Cortex + ESP32</text>
+<rect x="712.4" y="600.8" width="190.8" height="126.0" fill="#ffe0b8" stroke="#333" />
+<text x="807.8" y="661.8" font-size="15" text-anchor="middle" font-weight="bold">ESP32 PROG</text>
+<text x="807.8" y="678.8" font-size="13.5" text-anchor="middle" >2x3 1,27 Wanne</text>
+<rect x="233.6" y="248.0" width="158.4" height="129.6" fill="#eeeeee" stroke="#333" stroke-dasharray="5"/>
+<text x="312.8" y="317.8" font-size="15" text-anchor="middle" font-weight="bold">LDO 3,3 V</text>
+<rect x="233.6" y="392.0" width="158.4" height="90.0" fill="#eeeeee" stroke="#333" stroke-dasharray="5"/>
+<text x="312.8" y="442.0" font-size="15" text-anchor="middle" font-weight="bold">2x eFuse</text>
+<rect x="419.0" y="293.0" width="162.0" height="144.0" fill="#eeeeee" stroke="#333" stroke-dasharray="5"/>
+<text x="500.0" y="363.0" font-size="15" text-anchor="middle" font-weight="bold">CH347F</text>
+<text x="500.0" y="380.0" font-size="13.5" text-anchor="middle" >+ 8 MHz</text>
+<rect x="608.0" y="248.0" width="198.0" height="126.0" fill="#eeeeee" stroke="#333" stroke-dasharray="5"/>
+<text x="707.0" y="309.0" font-size="15" text-anchor="middle" font-weight="bold">Auto-Reset</text>
+<text x="707.0" y="326.0" font-size="13.5" text-anchor="middle" >EN / IO0</text>
+<rect x="824.0" y="248.0" width="81.0" height="73.8" fill="#f6d0de" stroke="#333" />
+<text x="864.5" y="289.9" font-size="15" text-anchor="middle" font-weight="bold">BOOT</text>
+<rect x="824.0" y="330.8" width="81.0" height="73.8" fill="#f6d0de" stroke="#333" />
+<text x="864.5" y="372.7" font-size="15" text-anchor="middle" font-weight="bold">RESET</text>
+<rect x="233.6" y="521.6" width="315.0" height="68.4" fill="#eeeeee" stroke="#333" stroke-dasharray="5"/>
+<text x="391.1" y="553.8" font-size="15" text-anchor="middle" font-weight="bold">Serien-R + ESD</text>
+<text x="391.1" y="570.8" font-size="13.5" text-anchor="middle" >JTAG / SWD</text>
+<rect x="563.0" y="521.6" width="324.0" height="68.4" fill="#eeeeee" stroke="#333" stroke-dasharray="5"/>
+<text x="725.0" y="553.8" font-size="15" text-anchor="middle" font-weight="bold">Serien-R + ESD</text>
+<text x="725.0" y="570.8" font-size="13.5" text-anchor="middle" >UART, EN, IO0</text>
+<rect x="50" y="759" width="18" height="18" fill="#cfe2ff" stroke="#333"/><text x="75" y="773" font-size="15">ARM / STM32</text>
+<rect x="210" y="759" width="18" height="18" fill="#ffe0b8" stroke="#333"/><text x="235" y="773" font-size="15">ESP32</text>
+<rect x="370" y="759" width="18" height="18" fill="#d5f0d0" stroke="#333"/><text x="395" y="773" font-size="15">I2C</text>
+<rect x="530" y="759" width="18" height="18" fill="#d9d9d9" stroke="#333"/><text x="555" y="773" font-size="15">USB</text>
+<rect x="690" y="759" width="18" height="18" fill="#f6d0de" stroke="#333"/><text x="715" y="773" font-size="15">Bedienung</text>
+<rect x="850" y="759" width="18" height="18" fill="#eeeeee" stroke="#333"/><text x="875" y="773" font-size="15">Elektronik (Richtflaeche)</text></svg>
