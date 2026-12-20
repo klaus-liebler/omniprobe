@@ -90,6 +90,13 @@ Pins 1 bis 15 sind wie bei J16 in Rev B belegt. Pin 16 führt fest 5 V, in Rev B
 Die Hüllmaße stammen aus den Footprints von KiCad 10 und `omniprobe_lcsc`. Die Taster sind angenommen,
 die Elektronikblöcke sind Richtflächen. Das Skript prüft Überlappungen, Platinenrand und Loch-Sperrflächen.
 
+### Stand der Platine (20.12.2026)
+
+`../hardware/kicad/omniprobe_ch347.kicad_pcb` enthält Umriss, Bauteile, Netze und Steckernamen im Siebdruck, aber kein Routing.
+Das Layout macht Klaus von Hand. `../hardware/tools/gen_pcb.py` hat nur den ersten Stand erzeugt und überschreibt die Datei nicht ohne `--force`.
+
+![Bestückung](../hardware/docs/platzierung.png)
+
 ## Schaltungsdetails
 
 - **Target-Versorgung:** VOUT ist immer 3,3 V und immer an. 5 V gibt es nur an Interfaces 20, Pin 16. Beide Ausgänge haben je einen
