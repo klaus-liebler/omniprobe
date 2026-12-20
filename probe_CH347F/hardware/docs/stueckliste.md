@@ -1,31 +1,31 @@
 # Stückliste CH347F-Variante
 
-Erzeugt von `../tools/gen_bom.py`. Klasse und Bestand bei JLCPCB vom 20.12.2026. Nicht bestückt: C14, C15 (1u, C15849).
+Erzeugt von `../tools/gen_bom.py`. Klasse und Bestand bei JLCPCB vom 20.12.2026. Nicht bestückt: C14, C15 (1u, C52923).
 
-33 Positionen, davon 17 Basic und 16 Extended.
+33 Positionen, davon 16 Basic und 17 Extended.
 
 | Bauteile | Anzahl | Wert | Typ | LCSC | Klasse | Bestand |
 |---|---|---|---|---|---|---|
-| C1, C4, C10, C11, C13, C16, C17, C18 | 8 | 100n | YAGEO CC0603KRX7R9BB104 | C14663 | Basic | 29182586 |
+| C1, C4, C10, C11, C13, C16, C17, C18 | 8 | 100n | Samsung CL05B104KB54PNC | C307331 | Basic | 23229468 |
 | C2, C19, C7, C12 | 4 | 10u | Samsung CL21A106KAYNNNE | C15850 | Basic | 8768399 |
 | C3 | 1 | 22u | Samsung CL21A226MAQNNNE | C45783 | Basic | 4309269 |
-| C5, C6 | 2 | 1u | Samsung CL10A105KB8NNNC | C15849 | Basic | 12819800 |
-| C8, C9 | 2 | 22p | Samsung CL10C220JB8NNNC | C1653 | Basic | 3120551 |
-| D1 | 1 | rot VOUT | KENTO KT-0603R | C2286 | Basic | 9495934 |
+| C5, C6 | 2 | 1u | Samsung CL05A105KA5NQNC | C52923 | Basic | 11719617 |
+| C8, C9 | 2 | 22p | Fenghua 0402CG220J500NT | C1555 | Basic | 1874302 |
 | D4 | 1 | B5819W | Changjing B5819W SL | C8598 | Basic | 1513874 |
 | Q1, Q2 | 2 | MMBT3904 | Changjing MMBT3904 | C20526 | Basic | 3356073 |
-| R1, R2 | 2 | 5k1 | UNI-ROYAL 0603WAF5101T5E | C23186 | Basic | 13013653 |
-| R12, R16, R13, R17 | 4 | 10k | UNI-ROYAL 0603WAF1002T5E | C25804 | Basic | 47586602 |
-| R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28 | 11 | 100R | UNI-ROYAL 0603WAF1000T5E | C22775 | Basic | 12654675 |
-| R4, R3 | 2 | 15k | UNI-ROYAL 0603WAF1502T5E | C22809 | Basic | 3041071 |
-| R7, R10, R11 | 3 | 1k | UNI-ROYAL 0603WAF1001T5E | C21190 | Basic | 33570488 |
-| R8, R14, R15, R29, R30 | 5 | 4k7 | UNI-ROYAL 0603WAF4701T5E | C23162 | Basic | 23825296 |
-| R9 | 1 | 0R | UNI-ROYAL 0603WAF0000T5E | C21189 | Basic | 19842975 |
+| R1, R2 | 2 | 5k1 | UNI-ROYAL 0402WGF5101TCE | C25905 | Basic | 9074440 |
+| R12, R16, R13, R17 | 4 | 10k | UNI-ROYAL 0402WGF1002TCE | C25744 | Basic | 35666824 |
+| R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28 | 11 | 100R | UNI-ROYAL 0402WGF1000TCE | C25076 | Basic | 8586802 |
+| R4, R3 | 2 | 15k | UNI-ROYAL 0402WGF1502TCE | C25756 | Basic | 1298511 |
+| R7, R10, R11 | 3 | 1k | UNI-ROYAL 0402WGF1001TCE | C11702 | Basic | 21252279 |
+| R8, R14, R15, R29, R30 | 5 | 4k7 | UNI-ROYAL 0402WGF4701TCE | C25900 | Basic | 14994539 |
+| R9 | 1 | 0R | UNI-ROYAL 0402WGF0000TCE | C17168 | Basic | 13842205 |
 | SW2, SW3 | 2 | RESET / BOOT | XKB TS-1187A-B-A-B | C318884 | Basic | 675382 |
 | U2 | 1 | AMS1117-3.3 | AMS AMS1117-3.3 | C6186 | Basic | 702921 |
-| D2 | 1 | gruen USB | KENTO KT-0603YG | C2289 | Extended | 55134 |
-| D3 | 1 | blau OpenOCD | KENTO KT-0603B | C2288 | Extended | 282261 |
-| F1 | 1 | PTC 0,2 A | Littelfuse 0805L020YR | C126816 | Extended | 3359 |
+| D1 | 1 | rot VOUT | NationStar NCD0402R1 | C130719 | Extended | 254327 |
+| D2 | 1 | gruen USB | NationStar NCD0402G1 | C130723 | Extended | 164605 |
+| D3 | 1 | blau OpenOCD | NationStar NCD0402B1 | C130724 | Extended | 164516 |
+| F1 | 1 | PTC 0,2 A | BHFUSE BSMD0402L-020 | C914085 | Extended | 9766 |
 | J1 | 1 | USB-C (HRO TYPE-C-31-M-12) | Korean Hroparts TYPE-C-31-M-12 | C165948 | Extended | 235964 |
 | J12 | 1 | Qwiic | JST SM04B-SRSS-TB(LF)(SN) | C160404 | Extended | 64879 |
 | J16 | 1 | Interfaces 20 | JILN 321020SG0ABK00A01 | C429961 | Extended | 9816 |
