@@ -13,15 +13,22 @@ FP_SOT23 = "Package_TO_SOT_SMD:SOT-23"
 LC = "omniprobe_lcsc:"
 
 
+# LCSC-Nummern der R/C nach Wert, geprueft bei JLCPCB am 20.12.2026 (Basic, ausser 16k)
+LCSC_R = {"0R": "C21189", "100R": "C22775", "1k": "C21190", "4k7": "C23162", "5k1": "C23186", "10k": "C25804", "16k": "C4210"}
+LCSC_C = {"22p": "C1653", "100n": "C14663", "1u": "C15849", "DNP 1u": "C15849", "10u": "C15850", "22u": "C45783"}
+
+
 def part(ref, lib, value, fp, pins, group, **kw):
     PARTS.append(dict(ref=ref, lib=lib, value=value, fp=fp, pins=pins, group=group, **kw))
 
 
 def R(ref, val, a, b, group, **kw):
+    kw.setdefault("lcsc", LCSC_R[val])
     part(ref, "Device:R", val, FP_R, {"1": a, "2": b}, group, **kw)
 
 
 def C(ref, val, a, group, **kw):
+    kw.setdefault("lcsc", LCSC_C[val])
     part(ref, "Device:C", val, FP_C10 if val in ("10u", "22u") else FP_C, {"1": a, "2": "GND"}, group, **kw)
 
 
@@ -79,9 +86,9 @@ C("C12", "10u", "+3V3", "ch")
 R("R9", "0R", "VIO", "+3V3", "ch")
 C("C13", "100n", "VIO", "ch")
 R("R10", "1k", "+3V3", "LED_USB_A", "ch")
-LED("D2", "gruen USB", "LED_USB_A", "LED_USB", "ch")
+LED("D2", "gruen USB", "LED_USB_A", "LED_USB", "ch", lcsc="C2289")
 R("R11", "1k", "+3V3", "LED_OCD_A", "ch")
-LED("D3", "blau OpenOCD", "LED_OCD_A", "LED_OCD", "ch")
+LED("D3", "blau OpenOCD", "LED_OCD_A", "LED_OCD", "ch", lcsc="C2288")
 
 # ---------------------------------------------------------------- Auto-Reset ESP32
 for q, rb, rpu, rc, cc, sw, rs, base, emit, oc, out, name in (
@@ -92,7 +99,7 @@ for q, rb, rpu, rc, cc, sw, rs, base, emit, oc, out, name in (
     R(rpu, "4k7", "+3V3", base, "ar", lcsc="C23162")
     R(rc, "10k", "+3V3", oc, "ar")
     C(cc, "DNP 1u", oc, "ar", dnp=True)
-    part(sw, "Switch:SW_Push", name, "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", {"1": oc, "2": "GND"}, "ar")
+    part(sw, "Switch:SW_Push", name, "Button_Switch_SMD:SW_Push_1P1T_XKB_TS-1187A", {"1": oc, "2": "GND"}, "ar", lcsc="C318884")
     R(rs, "100R", oc, out, "ar")
 
 # ---------------------------------------------------------------- Schutz
@@ -111,7 +118,7 @@ for ref, n, cap in (("U6", ("TCK", "TMS", "TDI", "TDO"), "C16"), ("U7", ("NRST",
 part("J16", "Connector_Generic:Conn_02x10_Odd_Even", "Interfaces 20", "Connector_IDC:IDC-Header_2x10_P2.54mm_Vertical",
      {"1": "T0_TX", "2": "GND", "3": "T0_RX", "4": "3V3_EXT", "5": "VREF", "6": "I2C_SDA", "7": "TCK", "8": "I2C_SCL",
       "9": "GND", "10": "GND", "11": "TMS", "12": "3V3_EXT", "13": "NRST", "14": "VOUT", "15": "TDO", "16": "5V_EXT",
-      "17": "TDI", "18": "T_EN", "19": "GND", "20": "T_IO0"}, "conn")
+      "17": "TDI", "18": "T_EN", "19": "GND", "20": "T_IO0"}, "conn", lcsc="C429961")
 prog = {"1": "T_EN", "2": "VOUT", "3": "T0_TX", "4": "GND", "5": "T0_RX", "6": "T_IO0"}
 part("J6", "Connector_Generic:Conn_02x03_Odd_Even", "ESP32 PROG 2,54", LC + "IDC-TH_321006SG0ABK00A01", dict(prog), "conn", lcsc="C601936")
 part("J7", "Connector_Generic:Conn_02x03_Odd_Even", "ESP32 PROG 1,27", LC + "CONN-SMD_6P-P1.27-LS5.8", dict(prog), "conn", lcsc="C42372553")
