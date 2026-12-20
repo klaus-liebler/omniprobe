@@ -224,7 +224,7 @@ for u_, x, vin_, ri, cin, cout, vout_ in (("U4", 12, "+3V3", "R4", "C6", "C7", "
         r7 = sh.two("R7", (o_[0] + 9.5, y), "d")
         sh.place("D1", r7, 90, anchor="2")
         sh.gnd(sh.pin("D1", "1"))
-for i, t in enumerate(("VOUT (J16, J6, J7): immer an, Ilim = 6800 / 16k = 0,43 A (+/-25 %)", "5V_EXT: nur J16 Pin 16, immer an, gleiche Grenze",
+for i, t in enumerate(("VOUT (J16, J6, J7): immer an, Ilim = 6800 / 15k = 0,45 A (+/-25 %)", "5V_EXT: nur J16 Pin 16, immer an, gleiche Grenze",
                        "3V3_EXT: Qwiic und J16, PTC")):
     sh.text(t, p(35, 3.2 + 1.2 * i), 0.9)
 

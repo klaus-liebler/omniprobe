@@ -2,7 +2,7 @@
 
 Erzeugt von `../tools/gen_bom.py`. Klasse und Bestand bei JLCPCB vom 20.12.2026. Nicht bestückt: C14, C15 (1u, C15849).
 
-33 Positionen, davon 16 Basic und 17 Extended.
+33 Positionen, davon 17 Basic und 16 Extended.
 
 | Bauteile | Anzahl | Wert | Typ | LCSC | Klasse | Bestand |
 |---|---|---|---|---|---|---|
@@ -17,6 +17,7 @@ Erzeugt von `../tools/gen_bom.py`. Klasse und Bestand bei JLCPCB vom 20.12.2026.
 | R1, R2 | 2 | 5k1 | UNI-ROYAL 0603WAF5101T5E | C23186 | Basic | 13013653 |
 | R12, R16, R13, R17 | 4 | 10k | UNI-ROYAL 0603WAF1002T5E | C25804 | Basic | 47586602 |
 | R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28 | 11 | 100R | UNI-ROYAL 0603WAF1000T5E | C22775 | Basic | 12654675 |
+| R4, R3 | 2 | 15k | UNI-ROYAL 0603WAF1502T5E | C22809 | Basic | 3041071 |
 | R7, R10, R11 | 3 | 1k | UNI-ROYAL 0603WAF1001T5E | C21190 | Basic | 33570488 |
 | R8, R14, R15, R29, R30 | 5 | 4k7 | UNI-ROYAL 0603WAF4701T5E | C23162 | Basic | 23825296 |
 | R9 | 1 | 0R | UNI-ROYAL 0603WAF0000T5E | C21189 | Basic | 19842975 |
@@ -33,9 +34,8 @@ Erzeugt von `../tools/gen_bom.py`. Klasse und Bestand bei JLCPCB vom 20.12.2026.
 | J6 | 1 | ESP32 PROG 2,54 | JILN 321006SG0ABK00A01 | C601936 | Extended | 3725 |
 | J7 | 1 | ESP32 PROG 1,27 | hanxia HX JN1.27-2x3 TP H4.9 | C42372553 | Extended | 7575 |
 | J8, J9 | 2 | RPi SWD / RPi UART | Megastar ZX-SH1.0-3PWT | C7430445 | Extended | 140489 |
-| R4, R3 | 2 | 16k | UNI-ROYAL 0603WAF1602T5E | C4210 | Extended | 249440 |
 | U1 | 1 | USBLC6-2SC6 | ST USBLC6-2SC6 | C7519 | Extended | 41677 |
 | U4, U3 | 2 | SY6280AAAC | Silergy SY6280AAAC | C207620 | Extended | 56845 |
 | U5 | 1 | CH347F | WCH CH347F | C18221627 | Extended | 7796 |
-| U6, U7, U8 | 3 | SRV05-4 | UMW SRV05-4.TCT | C2687126 | Extended | 245 |
+| U6, U7, U8 | 3 | SRV05-4 | TECH PUBLIC SRV05-4 | C558418 | Extended | 522363 |
 | Y1 | 1 | 8 MHz 20 pF | YXC X32258MSB4SI | C2682774 | Extended | 176763 |

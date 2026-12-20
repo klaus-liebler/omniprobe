@@ -7595,17 +7595,6 @@
 		)
 		(uuid "924a92f9-72fc-5be5-878d-f06e1e934f15")
 	)
-	(text "VOUT (J16, J6, J7): immer an, Ilim = 6800 / 16k = 0,43 A (+/-25 %)"
-		(exclude_from_sim no)
-		(at 185.42 20.828 0)
-		(effects
-			(font
-				(size 0.9 0.9)
-			)
-			(justify left bottom)
-		)
-		(uuid "a0e9ffe4-b88e-5e62-8880-aebcf484cef5")
-	)
 	(text "kommt vom TX des Targets."
 		(exclude_from_sim no)
 		(at 140.97 193.04 0)
@@ -7616,6 +7605,17 @@
 			(justify left bottom)
 		)
 		(uuid "aa8b1d53-e1b9-556b-908d-9ef45d44804f")
+	)
+	(text "VOUT (J16, J6, J7): immer an, Ilim = 6800 / 15k = 0,45 A (+/-25 %)"
+		(exclude_from_sim no)
+		(at 185.42 20.828 0)
+		(effects
+			(font
+				(size 0.9 0.9)
+			)
+			(justify left bottom)
+		)
+		(uuid "b144c8c5-5187-56b8-afdb-38766f5399b9")
 	)
 	(text "OpenOCD-LED: adapter gpio led 0 -active-low"
 		(exclude_from_sim no)
@@ -17596,7 +17596,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2687126"
+		(property "LCSC" "C558418"
 			(at 257.81 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -17824,7 +17824,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "16k"
+		(property "Value" "15k"
 			(at 217.932 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -17867,7 +17867,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4210"
+		(property "LCSC" "C22809"
 			(at 215.9 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -22046,7 +22046,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "16k"
+		(property "Value" "15k"
 			(at 141.732 55.88 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -22089,7 +22089,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C4210"
+		(property "LCSC" "C22809"
 			(at 139.7 54.61 0)
 			(hide yes)
 			(show_name no)
@@ -22438,7 +22438,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2687126"
+		(property "LCSC" "C558418"
 			(at 257.81 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -24402,7 +24402,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C2687126"
+		(property "LCSC" "C558418"
 			(at 257.81 118.11 0)
 			(hide yes)
 			(show_name no)

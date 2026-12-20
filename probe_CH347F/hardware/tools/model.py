@@ -13,8 +13,8 @@ FP_SOT23 = "Package_TO_SOT_SMD:SOT-23"
 LC = "omniprobe_lcsc:"
 
 
-# LCSC-Nummern der R/C nach Wert, geprueft bei JLCPCB am 20.12.2026 (Basic, ausser 16k)
-LCSC_R = {"0R": "C21189", "100R": "C22775", "1k": "C21190", "4k7": "C23162", "5k1": "C23186", "10k": "C25804", "16k": "C4210"}
+# LCSC-Nummern der R/C nach Wert, geprueft bei JLCPCB am 20.12.2026 (alle Basic)
+LCSC_R = {"0R": "C21189", "100R": "C22775", "1k": "C21190", "4k7": "C23162", "5k1": "C23186", "10k": "C25804", "15k": "C22809"}
 LCSC_C = {"22p": "C1653", "100n": "C14663", "1u": "C15849", "DNP 1u": "C15849", "10u": "C15850", "22u": "C45783"}
 
 
@@ -56,11 +56,11 @@ part("F1", "Device:Polyfuse", "PTC 0,2 A", "Fuse:Fuse_0805_2012Metric", {"1": "+
 # Target-Versorgung immer 3,3 V und immer an (EN fest an +3V3); U4 begrenzt nur den Strom
 part("U4", "OmniProbe:SY6280AAAC", "SY6280AAAC", LC + "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
      {"IN": "+3V3", "EN": "+3V3", "OUT": "VOUT", "ISET": "ISET", "GND": "GND"}, "pwr", lcsc="C207620")
-R("R4", "16k", "ISET", "GND", "pwr")
+R("R4", "15k", "ISET", "GND", "pwr")
 # 5 V gibt es nur an J16 Pin 16, eigene Strombegrenzung, immer an
 part("U3", "OmniProbe:SY6280AAAC", "SY6280AAAC", LC + "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
      {"IN": "VBUS", "EN": "VBUS", "OUT": "5V_EXT", "ISET": "ISET_5V", "GND": "GND"}, "pwr", lcsc="C207620")
-R("R3", "16k", "ISET_5V", "GND", "pwr")
+R("R3", "15k", "ISET_5V", "GND", "pwr")
 C("C5", "1u", "VBUS", "pwr")
 C("C19", "10u", "5V_EXT", "pwr")
 C("C6", "1u", "+3V3", "pwr")
@@ -111,7 +111,7 @@ part("D4", "Device:D_Schottky", "B5819W", "Diode_SMD:D_SOD-123", {"K": "NRST_IO"
 SRV = "OmniProbe:SRV05-4"
 for ref, n, cap in (("U6", ("TCK", "TMS", "TDI", "TDO"), "C16"), ("U7", ("NRST", "T0_RX", "T0_TX", "T_EN"), "C17"),
                     ("U8", ("T1_RX", "T1_TX", "T_IO0", None), "C18")):
-    part(ref, SRV, "SRV05-4", FP_SOT236, {"IO1": n[0], "IO2": n[1], "IO3": n[2], "IO4": n[3], "VN": "GND", "VP": "+3V3"}, "sig", lcsc="C2687126")
+    part(ref, SRV, "SRV05-4", FP_SOT236, {"IO1": n[0], "IO2": n[1], "IO3": n[2], "IO4": n[3], "VN": "GND", "VP": "+3V3"}, "sig", lcsc="C558418")
     C(cap, "100n", "+3V3", "sig")
 
 # ---------------------------------------------------------------- Stecker (Referenzen wie Rev B)
