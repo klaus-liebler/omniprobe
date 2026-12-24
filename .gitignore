@@ -46,3 +46,4 @@ probe_*/hardware/tools/bin/
 
 # Kopie von probe_ESP32/hardware/datasheets/lcd_P183B001-V4-CTP.pdf
 /1.83-inch-LCD-P183B001-V4-CTP.pdf
+/hardware/datasheets

@@ -76,7 +76,96 @@
           "width": 0.0
         }
       ],
-      "drc_exclusions": [],
+      "drc_exclusions": [
+        [
+          "lib_footprint_mismatch|104527500|87600000|4d5ba62d-5650-4a40-be40-4e18db443679|00000000-0000-0000-0000-000000000000",
+          "Freiraum zwischen Pins im Original nicht ausreichend!"
+        ],
+        [
+          "lib_footprint_mismatch|117151298|109100000|ecad8102-36b9-4ba6-85d4-c7d2714eecc3|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|82865000|101700000|35d3b593-1335-4d9e-beff-c44380066580|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|82865000|109100000|b4960bf5-e3a5-4fb3-8474-cdf7170008d1|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "lib_footprint_mismatch|84300000|84100000|633560a7-eb6b-4682-b941-8907fd5204ee|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_edge_clearance|115050000|42900000|e34861f2-f178-482d-b329-98b9be9e1945|c59843e6-f174-4578-b231-3d12d596c6df",
+          ""
+        ],
+        [
+          "silk_edge_clearance|115200000|42900000|e34861f2-f178-482d-b329-98b9be9e1945|40857e43-de69-4630-8812-c505660a639a",
+          ""
+        ],
+        [
+          "silk_edge_clearance|120000000|53600000|cf872c0d-fac4-479c-9321-a0e7560a4edc|c9242d9e-87f1-4312-a67f-2bcca1ff4843",
+          ""
+        ],
+        [
+          "silk_edge_clearance|120000000|55600000|cf872c0d-fac4-479c-9321-a0e7560a4edc|e62af5a4-5aa3-4944-97b6-8af99328b231",
+          ""
+        ],
+        [
+          "silk_edge_clearance|85600000|42900000|e34861f2-f178-482d-b329-98b9be9e1945|547cbdf3-2117-433f-9702-2e512b645ca5",
+          ""
+        ],
+        [
+          "silk_edge_clearance|95000000|42900000|e34861f2-f178-482d-b329-98b9be9e1945|2c5d0433-44a8-4e19-8bc5-d99d6ff79a44",
+          ""
+        ],
+        [
+          "silk_edge_clearance|99650000|42850000|e34861f2-f178-482d-b329-98b9be9e1945|b3e9ae92-da29-4fe3-97b5-8b47a39bc27d",
+          ""
+        ],
+        [
+          "silk_edge_clearance|99650000|42900000|e34861f2-f178-482d-b329-98b9be9e1945|b052aeb8-4307-452d-8365-822cb6f894d3",
+          ""
+        ],
+        [
+          "silk_over_copper|105865100|96837099|39c7fe0f-e4d8-442e-a582-48a3c53577d3|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|106177821|101627575|17529044-dbf7-460b-99b8-85efa8f4d77e|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|106492951|101021732|394f18c9-7ca7-467f-a673-1176ffbb1971|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|86462209|92038053|423758a2-235b-4c53-adbd-1097961e3c0f|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|89500000|74720000|40f64891-0c2e-4a2d-9455-2e3c3be49132|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|94509762|99900000|b144a451-9719-40ea-8d60-269fc0648cf6|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|94674159|106206883|abbf771b-100c-4889-b5c9-c6c675b94256|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|94741290|101695432|17de336e-4ddd-4f86-82f2-949b28b4863f|00000000-0000-0000-0000-000000000000",
+          ""
+        ],
+        [
+          "silk_over_copper|94781578|107323478|68952bc6-13a5-4eeb-8c34-ffbd336005cc|00000000-0000-0000-0000-000000000000",
+          ""
+        ]
+      ],
       "meta": {
         "version": 2
       },
@@ -122,7 +211,7 @@
         "shorting_items": "error",
         "silk_edge_clearance": "warning",
         "silk_over_copper": "warning",
-        "silk_overlap": "warning",
+        "silk_overlap": "ignore",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "error",
         "starved_thermal": "error",
@@ -148,7 +237,7 @@
         "max_error": 0.005,
         "min_clearance": 0.0,
         "min_connection": 0.0,
-        "min_copper_edge_clearance": 0.5,
+        "min_copper_edge_clearance": 0.3,
         "min_groove_width": 0.0,
         "min_hole_clearance": 0.25,
         "min_hole_to_hole": 0.25,
@@ -675,7 +764,7 @@
         "uuid": "de8c93d2-0971-52e9-9cc7-13233fa0cc39"
       }
     ],
-    "used_designators": "R48",
+    "used_designators": "",
     "variants": []
   },
   "sheets": [

@@ -201,6 +201,192 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:Conn_Coaxial"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0.254 3.048 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_Coaxial"
+				(at 2.921 0 90)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "BNC SMA SMB SMC LEMO coaxial connector CINCH RCA MCX MMCX U.FL UMRF"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "*BNC* *SMA* *SMB* *SMC* *Cinch* *LEMO* *UMRF* *MCX* *U.FL*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_Coaxial_0_1"
+				(polyline
+					(pts
+						(xy -2.54 0) (xy -0.508 0)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start 1.778 0)
+					(mid 0.222 -1.8079)
+					(end -1.778 -0.508)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(arc
+					(start -1.778 0.508)
+					(mid 0.2221 1.8084)
+					(end 1.778 0)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(circle
+					(center 0 0)
+					(radius 0.508)
+					(stroke
+						(width 0.2032)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(polyline
+					(pts
+						(xy 0 -2.54) (xy 0 -1.778)
+					)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "Conn_Coaxial_1_1"
+				(pin passive line
+					(at -5.08 0 0)
+					(length 2.54)
+					(name "In"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at 0 -5.08 90)
+					(length 2.54)
+					(name "Ext"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:USB_C_Receptacle_USB2.0_16P"
 			(pin_names
 				(offset 1.016)
@@ -10908,6 +11094,12 @@
 		(uuid "03d538f6-1586-4bbf-ad79-40a852200b88")
 	)
 	(junction
+		(at 674.37 259.08)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "06a993a6-5554-43d0-bcb1-55b6017e676d")
+	)
+	(junction
 		(at 101.6 248.92)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -10992,12 +11184,6 @@
 		(uuid "56efe8f2-503f-480b-afa1-441f0d3b50a1")
 	)
 	(junction
-		(at 673.1 139.7)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "5c8b5a5b-ae0d-53a8-a830-a40b4806616b")
-	)
-	(junction
 		(at 53.34 46.99)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -11020,6 +11206,18 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "71184857-9f1d-5a92-9e0c-8709e382ee50")
+	)
+	(junction
+		(at 673.1 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "72d3a49f-5c7f-40b0-b962-adadb985e2dc")
+	)
+	(junction
+		(at 673.1 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "78d47abb-9e44-4445-bd3b-8f6eef18a647")
 	)
 	(junction
 		(at 101.6 370.84)
@@ -11165,12 +11363,6 @@
 		(color 0 0 0 0)
 		(uuid "f4dcc52d-73ff-5f8f-9e94-d6b319d7fb5d")
 	)
-	(junction
-		(at 673.1 132.08)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f56ff77f-4c9f-5a36-9a80-d88e84d03e3c")
-	)
 	(no_connect
 		(at 189.23 50.8)
 		(uuid "165cb212-3d4a-56a3-bcf5-145b71bf24cc")
@@ -11182,10 +11374,6 @@
 	(no_connect
 		(at 45.72 68.58)
 		(uuid "2b6e96cf-2519-5835-b3a1-fdd85185aa6f")
-	)
-	(no_connect
-		(at 429.26 91.44)
-		(uuid "314ef33f-f192-4eb9-92cc-18e04049f2ad")
 	)
 	(no_connect
 		(at 50.8 368.3)
@@ -11243,6 +11431,16 @@
 	)
 	(wire
 		(pts
+			(xy 668.02 134.62) (xy 673.1 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "041ad572-b2d8-4a42-8aaa-e554fe8ef810")
+	)
+	(wire
+		(pts
 			(xy 426.72 66.04) (xy 435.61 66.04)
 		)
 		(stroke
@@ -11290,16 +11488,6 @@
 			(type default)
 		)
 		(uuid "091230dd-72d0-5ea6-83b0-979a65ec9a39")
-	)
-	(wire
-		(pts
-			(xy 673.1 139.7) (xy 693.42 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "096b73ae-cf82-5ff7-b344-186c4691688e")
 	)
 	(wire
 		(pts
@@ -11370,6 +11558,16 @@
 			(type default)
 		)
 		(uuid "17a63d31-59fd-510b-98d4-265b1b367c16")
+	)
+	(wire
+		(pts
+			(xy 671.83 260.35) (xy 671.83 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "17e1daa4-3713-44ea-b881-aa2bdc94f13e")
 	)
 	(wire
 		(pts
@@ -11683,6 +11881,16 @@
 	)
 	(wire
 		(pts
+			(xy 668.02 260.35) (xy 671.83 260.35)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5056c352-5e2d-414a-938d-a6d22ffa6425")
+	)
+	(wire
+		(pts
 			(xy 111.76 248.92) (xy 111.76 292.1)
 		)
 		(stroke
@@ -11700,16 +11908,6 @@
 			(type default)
 		)
 		(uuid "535f5637-b87a-5e4d-b298-0852720cf37c")
-	)
-	(wire
-		(pts
-			(xy 673.1 132.08) (xy 693.42 132.08)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "542a5fb1-06d7-5424-9fec-5000d2d35ebe")
 	)
 	(wire
 		(pts
@@ -11793,6 +11991,16 @@
 	)
 	(wire
 		(pts
+			(xy 674.37 251.46) (xy 678.18 251.46)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "621a7459-1c12-49fe-9d1b-c150653a054f")
+	)
+	(wire
+		(pts
 			(xy 111.76 248.92) (xy 114.3 248.92)
 		)
 		(stroke
@@ -11860,6 +12068,16 @@
 			(type default)
 		)
 		(uuid "768f5688-12cd-5870-81f5-0d4bc39b01c8")
+	)
+	(wire
+		(pts
+			(xy 668.02 127) (xy 673.1 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "782d17f9-2c6d-4425-b2d4-2ef6896951f9")
 	)
 	(wire
 		(pts
@@ -11973,6 +12191,16 @@
 	)
 	(wire
 		(pts
+			(xy 673.1 124.46) (xy 673.1 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8d027400-91d1-4877-a7b5-39efed16958e")
+	)
+	(wire
+		(pts
 			(xy 114.3 281.94) (xy 119.38 281.94)
 		)
 		(stroke
@@ -12070,16 +12298,6 @@
 			(type default)
 		)
 		(uuid "999357e2-c33c-5acf-9187-a38bbd4a395a")
-	)
-	(wire
-		(pts
-			(xy 721.36 287.02) (xy 721.36 289.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9a22638d-137b-5bac-8e6e-63c137ae5525")
 	)
 	(wire
 		(pts
@@ -12230,6 +12448,16 @@
 			(type default)
 		)
 		(uuid "b2a013e7-91e6-5e52-b8bd-1f8baac9ac51")
+	)
+	(wire
+		(pts
+			(xy 671.83 259.08) (xy 674.37 259.08)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b4703d8b-9a11-4db9-bd2c-67c6ddc8e1f9")
 	)
 	(wire
 		(pts
@@ -12433,7 +12661,7 @@
 	)
 	(wire
 		(pts
-			(xy 673.1 139.7) (xy 673.1 144.78)
+			(xy 673.1 132.08) (xy 673.1 134.62)
 		)
 		(stroke
 			(width 0)
@@ -12470,16 +12698,6 @@
 			(type default)
 		)
 		(uuid "d82cda98-01a8-5716-8f9b-ab5f7bda1342")
-	)
-	(wire
-		(pts
-			(xy 701.04 287.02) (xy 701.04 289.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "daaa337b-e669-556c-84ed-b8d1b12d7f68")
 	)
 	(wire
 		(pts
@@ -12623,13 +12841,13 @@
 	)
 	(wire
 		(pts
-			(xy 673.1 137.16) (xy 673.1 139.7)
+			(xy 673.1 134.62) (xy 673.1 137.16)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "ec74c5c0-8895-5ccd-841e-a7b7c8afed40")
+		(uuid "ee635142-9d62-45e2-8dc8-47743e8c6d82")
 	)
 	(wire
 		(pts
@@ -12780,6 +12998,16 @@
 			(justify right bottom)
 		)
 		(uuid "0146a7df-165c-557d-89c9-f7b304a3d5d6")
+	)
+	(label "ANALOG_IN"
+		(at 429.26 93.98 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "014e50cb-7c72-4061-997a-d25608304bd6")
 	)
 	(label "TCK"
 		(at 619.76 227.33 0)
@@ -13972,7 +14200,7 @@
 		(uuid "aa4431ea-7ffe-5d21-a62b-4348e3b1c508")
 	)
 	(label "BUZZER"
-		(at 429.26 93.98 180)
+		(at 429.26 91.44 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14341,16 +14569,6 @@
 		)
 		(uuid "eb406592-d029-4114-8438-abab60a93721")
 	)
-	(label "LA1_IO"
-		(at 721.36 287.02 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "ec044bce-ec8f-5003-8cf5-6441ae1831c6")
-	)
 	(label "TDO"
 		(at 716.28 270.51 180)
 		(effects
@@ -14401,6 +14619,16 @@
 		)
 		(uuid "f178d509-c4fc-5f22-915e-e9d57d9db17a")
 	)
+	(label "ANALOG_IN"
+		(at 668.02 260.35 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f4743f28-2cfe-49b9-8347-d959d92dbeb5")
+	)
 	(label "TCK"
 		(at 63.5 373.38 0)
 		(effects
@@ -14410,16 +14638,6 @@
 			(justify left bottom)
 		)
 		(uuid "f5d783a2-7fe0-5f46-b3d6-fd9dfa65974a")
-	)
-	(label "LA0_IO"
-		(at 701.04 287.02 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "f68f5876-b620-5376-8507-7c3a63f7d070")
 	)
 	(label "LA2_IO"
 		(at 459.74 106.68 0)
@@ -14779,6 +14997,86 @@
 			(project "omniprobe"
 				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
 					(reference "#PWR089")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 674.37 262.89 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "073eff24-f597-477e-885f-cebde2b545c6")
+		(property "Reference" "R45"
+			(at 676.402 261.62 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "10k"
+			(at 676.402 264.16 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
+			(at 674.37 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 674.37 262.89 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 674.37 262.89 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "f104ee1d-f817-41d0-8ef4-2a60c0fe7e78")
+		)
+		(pin "2"
+			(uuid "3a61a3c3-bf6e-4487-9969-3ed45daa7b32")
+		)
+		(instances
+			(project "omniprobe"
+				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
+					(reference "R45")
 					(unit 1)
 				)
 			)
@@ -16173,7 +16471,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "omniprobe_lcsc:CONN-SMD_3P-P1.00_MEGASTAR_ZX-SH1.0-3PWT"
+		(property "Footprint" "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal"
 			(at 383.54 375.92 0)
 			(hide yes)
 			(show_name no)
@@ -16197,6 +16495,17 @@
 		)
 		(property "Description" ""
 			(at 383.54 375.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C160403"
+			(at 383.54 375.92 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -16997,6 +17306,88 @@
 			(project "omniprobe"
 				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
 					(reference "#PWR052")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Connector:Conn_Coaxial")
+		(at 683.26 251.46 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "16fa0af3-ce1f-42ee-830e-07ebd828e722")
+		(property "Reference" "J3"
+			(at 687.07 250.4831 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "Conn_Coaxial"
+			(at 687.07 253.0231 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Connector_Coaxial:SMA_Amphenol_901-144_Vertical"
+			(at 683.26 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 683.26 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" "coaxial connector (BNC, SMA, SMB, SMC, Cinch/RCA, LEMO, ...)"
+			(at 683.26 251.46 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d1472801-c6c8-499c-90f9-4e8ed7e6525e")
+		)
+		(pin "2"
+			(uuid "f0e540a9-3fc6-4c69-af58-06718b004efa")
+		)
+		(instances
+			(project "omniprobe"
+				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
+					(reference "J3")
 					(unit 1)
 				)
 			)
@@ -18324,7 +18715,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 721.36 293.37 0)
+		(at 674.37 255.27 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -18334,7 +18725,7 @@
 		(dnp yes)
 		(uuid "30b02f69-40d7-51d2-9659-e746a3ea9378")
 		(property "Reference" "R46"
-			(at 723.392 292.1 0)
+			(at 676.402 254 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18345,7 +18736,7 @@
 			)
 		)
 		(property "Value" "DNP 10k"
-			(at 723.392 294.64 0)
+			(at 676.402 256.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -18356,7 +18747,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 721.36 293.37 0)
+			(at 674.37 255.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18367,7 +18758,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 721.36 293.37 0)
+			(at 674.37 255.27 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -18378,7 +18769,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 721.36 293.37 0)
+			(at 674.37 255.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19647,7 +20038,7 @@
 	)
 	(symbol
 		(lib_id "Device:D")
-		(at 693.42 135.89 270)
+		(at 668.02 130.81 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19657,7 +20048,7 @@
 		(dnp no)
 		(uuid "42458494-68f0-59c3-a19e-551044193813")
 		(property "Reference" "D1"
-			(at 695.452 134.62 90)
+			(at 670.052 124.46 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19668,7 +20059,7 @@
 			)
 		)
 		(property "Value" "1N4148WS"
-			(at 695.452 137.16 90)
+			(at 670.052 127 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19679,7 +20070,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SOD-323"
-			(at 693.42 135.89 0)
+			(at 668.02 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19690,7 +20081,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 693.42 135.89 0)
+			(at 668.02 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19701,7 +20092,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 693.42 135.89 0)
+			(at 668.02 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19804,7 +20195,7 @@
 	)
 	(symbol
 		(lib_id "Device:R")
-		(at 673.1 128.27 0)
+		(at 673.1 140.97 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -19814,7 +20205,7 @@
 		(dnp no)
 		(uuid "43aefba1-a1ce-5b25-913f-28fc52d855c5")
 		(property "Reference" "R47"
-			(at 675.132 127 0)
+			(at 675.132 139.7 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19825,7 +20216,7 @@
 			)
 		)
 		(property "Value" "10R"
-			(at 675.132 129.54 0)
+			(at 675.132 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -19836,7 +20227,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 673.1 128.27 0)
+			(at 673.1 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19847,7 +20238,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 673.1 128.27 0)
+			(at 673.1 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19858,7 +20249,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 673.1 128.27 0)
+			(at 673.1 140.97 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -20804,80 +21195,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 640.08 401.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "51f7d0c6-d883-58ae-b5ca-3816e6c10b38")
-		(property "Reference" "H2"
-			(at 643.89 400.558 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M2"
-			(at 643.89 403.098 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
-			(at 640.08 401.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 640.08 401.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 640.08 401.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "omniprobe"
-				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
-					(reference "H2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 728.98 252.73 90)
 		(unit 1)
@@ -21701,82 +22018,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 721.36 297.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5b3112ae-ae5e-51a2-b984-54fcc271955c")
-		(property "Reference" "#PWR107"
-			(at 721.36 297.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 721.36 300.736 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 721.36 297.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 721.36 297.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 721.36 297.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "15a5f1ca-a8a8-5938-984e-98b69e99648e")
-		)
-		(instances
-			(project "omniprobe"
-				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
-					(reference "#PWR107")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:C")
 		(at 132.08 46.99 0)
 		(unit 1)
@@ -22119,7 +22360,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "omniprobe_lcsc:CONN-SMD_3P-P1.00_MEGASTAR_ZX-SH1.0-3PWT"
+		(property "Footprint" "Connector_JST:JST_SH_SM03B-SRSS-TB_1x03-1MP_P1.00mm_Horizontal"
 			(at 429.26 375.92 0)
 			(hide yes)
 			(show_name no)
@@ -22143,6 +22384,17 @@
 		)
 		(property "Description" ""
 			(at 429.26 375.92 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C160403"
+			(at 429.26 375.92 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -23181,80 +23433,6 @@
 			(project "omniprobe"
 				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
 					(reference "#PWR0137")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Mechanical:MountingHole")
-		(at 614.68 401.32 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "72f09033-db3f-5d28-822a-57c088b5c64b")
-		(property "Reference" "H1"
-			(at 618.49 400.558 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "M2"
-			(at 618.49 403.098 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "MountingHole:MountingHole_2.2mm_M2"
-			(at 614.68 401.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 614.68 401.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 614.68 401.32 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(instances
-			(project "omniprobe"
-				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
-					(reference "H1")
 					(unit 1)
 				)
 			)
@@ -24990,86 +25168,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 701.04 293.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp yes)
-		(uuid "901e9593-290a-5631-8a9f-324ce8fc8490")
-		(property "Reference" "R45"
-			(at 703.072 292.1 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Value" "DNP 10k"
-			(at 703.072 294.64 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 701.04 293.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 701.04 293.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 701.04 293.37 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "6a39d654-b3d6-5fa5-b7af-2328fdfaa803")
-		)
-		(pin "2"
-			(uuid "38790237-635d-586b-a69d-6fe8b7342283")
-		)
-		(instances
-			(project "omniprobe"
-				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
-					(reference "R45")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector_Generic:Conn_02x05_Odd_Even")
 		(at 109.22 375.92 0)
 		(unit 1)
@@ -26251,6 +26349,82 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 674.37 266.7 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "a3078215-9996-4fd5-a2b1-e888d1560451")
+		(property "Reference" "#PWR0115"
+			(at 674.37 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 674.37 270.256 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 674.37 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 674.37 266.7 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 674.37 266.7 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "4249b103-43e3-44db-aacf-d3d0276bc857")
+		)
+		(instances
+			(project "omniprobe"
+				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
+					(reference "#PWR0115")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 621.03 274.32 90)
 		(unit 1)
@@ -27422,7 +27596,7 @@
 	)
 	(symbol
 		(lib_id "Device:Buzzer")
-		(at 675.64 134.62 0)
+		(at 675.64 129.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -27432,7 +27606,7 @@
 		(dnp no)
 		(uuid "b194384c-f910-5117-80d9-3706bf8fc242")
 		(property "Reference" "BZ1"
-			(at 679.45 133.35 0)
+			(at 679.45 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27443,7 +27617,7 @@
 			)
 		)
 		(property "Value" "MLT-8530"
-			(at 679.45 135.89 0)
+			(at 679.45 130.81 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -27454,7 +27628,7 @@
 			)
 		)
 		(property "Footprint" "omniprobe_lcsc:BUZ-SMD_4P-L8.5-W8.5-P8.50-BR"
-			(at 675.64 134.62 0)
+			(at 675.64 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27465,7 +27639,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 675.64 134.62 0)
+			(at 675.64 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -27476,7 +27650,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 675.64 134.62 0)
+			(at 675.64 129.54 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -28060,82 +28234,6 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 701.04 297.18 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "b5fc3909-b8fc-5b6f-865b-16ae7c387d8e")
-		(property "Reference" "#PWR106"
-			(at 701.04 297.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 701.04 300.736 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 701.04 297.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 701.04 297.18 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 701.04 297.18 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b66ce861-c317-57f1-9880-9946dede1044")
-		)
-		(instances
-			(project "omniprobe"
-				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
-					(reference "#PWR106")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
 		(at 224.79 52.07 270)
 		(unit 1)
 		(body_style 1)
@@ -28363,6 +28461,82 @@
 			(project "omniprobe"
 				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
 					(reference "R11")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 683.26 256.54 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "b8b6d1e2-18f4-44e2-820b-3422b402cf1e")
+		(property "Reference" "#PWR0114"
+			(at 683.26 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 683.26 260.096 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 683.26 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 683.26 256.54 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 683.26 256.54 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "24a74c26-a7ca-4a55-a4b2-ce70cc6c2cae")
+		)
+		(instances
+			(project "omniprobe"
+				(path "/de8c93d2-0971-52e9-9cc7-13233fa0cc39"
+					(reference "#PWR0114")
 					(unit 1)
 				)
 			)
@@ -31146,6 +31320,17 @@
 		)
 		(property "Description" ""
 			(at 624.84 360.68 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C160404"
+			(at 624.84 360.68 0)
+			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
